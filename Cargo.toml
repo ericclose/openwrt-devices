@@ -1,0 +1,18 @@
+[package]
+name = "openwrt-devices"
+version = "1.0.0"
+edition = "2021"
+description = "OpenWrt active hardware catalog builder and static site exporter"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
+regex = "1"
+serde_json = "1"
+ureq = "2"
+walkdir = "2"
+
+[dev-dependencies]
+tempfile = "3"

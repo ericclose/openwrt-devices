@@ -1,0 +1,31 @@
+# Rust build artifacts
+target/
+
+# External cloned repositories & remote cache (managed by `openwrt-devices sync`)
+openwrt/
+firmware_qca-wireless/
+toh.json
+toh.json.tmp
+versions.json
+versions.json.tmp
+
+# Generated catalog & site build artifacts (built automatically in GitHub Actions)
+openwrt_devices.html
+openwrt_devices.json
+_site/
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor & IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

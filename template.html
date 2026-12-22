@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <meta name="theme-color" content="#00658f" />
+  <title>OpenWrt Hardware Catalog</title>
+  <meta name="description" content="Next-generation Wi-Fi 7 OpenWrt devices database featuring MediaTek Filogic 880, Qualcomm IPQ95xx, and Airoha hardware." />
+  
+  <!-- Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <!-- Material Web Components via CDN & importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "@material/web/": "https://esm.run/@material/web/"
+    }
+  }
+  </script>
+  <script type="module">
+    try {
+      import('@material/web/all.js');
+    } catch (e) {
+      console.warn('Material Web components loaded with self-contained fallback.');
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Material 3 System Color Tokens & Elevation (Light & Dark)
+       ========================================================================== */
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --md-sys-color-primary: #00658f;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #c7e7ff;
+      --md-sys-color-on-primary-container: #001e2e;
+      --md-sys-color-secondary: #4e616d;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d2e5f4;
+      --md-sys-color-on-secondary-container: #0b1d28;
+      --md-sys-color-tertiary: #615a7d;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #e6deff;
+      --md-sys-color-on-tertiary-container: #1d1736;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-on-error: #ffffff;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-background: #f8fafc;
+      --md-sys-color-on-background: #0f172a;
+      --md-sys-color-surface: #f8fafc;
+      --md-sys-color-on-surface: #0f172a;
+      --md-sys-color-surface-variant: #e2e8f0;
+      --md-sys-color-on-surface-variant: #475569;
+      --md-sys-color-outline: #94a3b8;
+      --md-sys-color-outline-variant: #cbd5e1;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f1f5f9;
+      --md-sys-color-surface-container: #e2e8f0;
+      --md-sys-color-surface-container-high: #cbd5e1;
+      --md-sys-color-surface-container-highest: #94a3b8;
+      --md-sys-color-inverse-surface: #1e293b;
+      --md-sys-color-inverse-on-surface: #f8fafc;
+      --md-sys-color-inverse-primary: #85cfff;
+      --md-sys-color-shadow: rgba(15, 23, 42, 0.08);
+
+      --elevation-1: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+      --elevation-2: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+      --elevation-3: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+
+      --speed-10g-bg: #fdf4ff;
+      --speed-10g-text: #86198f;
+      --speed-10g-border: #f0abfc;
+      --speed-25g-bg: #eff6ff;
+      --speed-25g-text: #1d4ed8;
+      --speed-25g-border: #bfdbfe;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --md-sys-color-primary: #85cfff;
+      --md-sys-color-on-primary: #00344c;
+      --md-sys-color-primary-container: #004c6d;
+      --md-sys-color-on-primary-container: #c7e7ff;
+      --md-sys-color-secondary: #b6c9d7;
+      --md-sys-color-on-secondary: #20333e;
+      --md-sys-color-secondary-container: #334155;
+      --md-sys-color-on-secondary-container: #e2e8f0;
+      --md-sys-color-tertiary: #cbc1ea;
+      --md-sys-color-on-tertiary: #322c4c;
+      --md-sys-color-tertiary-container: #494363;
+      --md-sys-color-on-tertiary-container: #e6deff;
+      --md-sys-color-error: #ffb4ab;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000a;
+      --md-sys-color-on-error-container: #ffdad6;
+      --md-sys-color-background: #090d10;
+      --md-sys-color-on-background: #e2e8f0;
+      --md-sys-color-surface: #090d10;
+      --md-sys-color-on-surface: #e2e8f0;
+      --md-sys-color-surface-variant: #1e293b;
+      --md-sys-color-on-surface-variant: #94a3b8;
+      --md-sys-color-outline: #475569;
+      --md-sys-color-outline-variant: #1e293b;
+      --md-sys-color-surface-container-lowest: #0f172a;
+      --md-sys-color-surface-container-low: #131d2e;
+      --md-sys-color-surface-container: #172338;
+      --md-sys-color-surface-container-high: #1e2f49;
+      --md-sys-color-surface-container-highest: #283e5f;
+      --md-sys-color-inverse-surface: #e2e8f0;
+      --md-sys-color-inverse-on-surface: #0f172a;
+      --md-sys-color-inverse-primary: #00658f;
+      --md-sys-color-shadow: rgba(0, 0, 0, 0.45);
+
+      --elevation-1: 0 1px 3px 0 rgba(0, 0, 0, 0.35);
+      --elevation-2: 0 4px 6px -1px rgba(0, 0, 0, 0.45);
+      --elevation-3: 0 10px 15px -3px rgba(0, 0, 0, 0.55);
+
+      --speed-10g-bg: #4a044e;
+      --speed-10g-text: #f5d0fe;
+      --speed-10g-border: #86198f;
+      --speed-25g-bg: #1e3a8a;
+      --speed-25g-text: #dbeafe;
+      --speed-25g-border: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* App Bar */
+    .top-app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--elevation-1);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: var(--elevation-1);
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      letter-spacing: 0.5px;
+    }
+
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      outline: none;
+      user-select: none;
+    }
+
+    .action-btn:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Hero & KPI Section */
+    .hero-container {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 16px;
+    }
+
+    .hero-header {
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 800px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--elevation-1);
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--kpi-accent, var(--md-sys-color-primary));
+    }
+
+    .kpi-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--kpi-accent, var(--md-sys-color-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-data {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 4px;
+    }
+
+    /* Toolbar & Search & Filters */
+    .controls-wrapper {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px 20px;
+    }
+
+    .toolbar-panel {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 24px;
+      padding: 20px 24px;
+      box-shadow: var(--elevation-1);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-box {
+      flex: 1 1 360px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      border-radius: 24px;
+      border: 1px solid var(--md-sys-color-outline);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-size: 14px;
+      padding: 0 76px 0 44px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 2px var(--md-sys-color-primary-container);
+    }
+
+    .search-leading-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-badge-kbd {
+      position: absolute;
+      right: 40px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: 'Roboto Mono', monospace;
+      color: var(--md-sys-color-on-surface-variant);
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: 6px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 13px;
+      border: none;
+      background-color: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+    .view-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      height: 40px;
+      padding: 0 32px 0 14px;
+      border-radius: 20px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2371787e'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 18px;
+    }
+
+    .segmented-btn-group {
+      display: inline-flex;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: var(--md-sys-color-surface-container-lowest);
+    }
+
+    .segment-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .segment-btn.active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-weight: 600;
+    }
+
+    /* Filter Chips */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chip-row-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      min-width: 68px;
+      padding-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .filter-chip.selected {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+      font-weight: 600;
+    }
+
+    .filter-chip .chip-count {
+      opacity: 0.75;
+      font-size: 10px;
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      font-size: 13px;
+      color: var(--md-sys-color-on-surface-variant);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reset-filters-btn {
+      color: var(--md-sys-color-primary);
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Material 3 Pagination */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 28px 0 12px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--elevation-1);
+      flex-wrap: wrap;
+    }
+    .page-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .page-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 18px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .page-btn:hover:not(:disabled) {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+    }
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .page-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 18px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .page-info {
+      font-size: 13px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 500;
+    }
+    .page-size-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-size-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 18px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Card Grid & Cards */
+    .content-area {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      flex: 1;
+    }
+
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .device-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--elevation-1);
+      transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease;
+    }
+
+    .device-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--elevation-3);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vendor-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wifi-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wifi-pill-8 { background-color: #ffe4e6; color: #be123c; }
+    [data-theme="dark"] .wifi-pill-8 { background-color: #881337; color: #fecdd3; }
+
+    .wifi-pill-7 { background-color: #f5f3ff; color: #6d28d9; }
+    [data-theme="dark"] .wifi-pill-7 { background-color: #4c1d95; color: #ddd6fe; }
+
+    .wifi-pill-6 { background-color: #ecfdf5; color: #047857; }
+    [data-theme="dark"] .wifi-pill-6 { background-color: #064e3b; color: #a7f3d0; }
+
+    .wifi-pill-5 { background-color: #eff6ff; color: #1d4ed8; }
+    [data-theme="dark"] .wifi-pill-5 { background-color: #1e3a8a; color: #bfdbfe; }
+
+    .wifi-pill-4, .wifi-pill-wired {
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .speed-tag-10g {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--speed-10g-bg);
+      color: var(--speed-10g-text);
+      border: 1px solid var(--speed-10g-border);
+      letter-spacing: 0.3px;
+    }
+
+    .speed-tag-25g {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--speed-25g-bg);
+      color: var(--speed-25g-text);
+      border: 1px solid var(--speed-25g-border);
+      letter-spacing: 0.3px;
+    }
+
+    .speed-tag-fe {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-outline);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      letter-spacing: 0.3px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .card-soc-tag {
+      font-size: 12px;
+      font-family: 'Roboto Mono', monospace;
+      color: var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-primary-container);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+      font-weight: 500;
+    }
+
+    .card-specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--md-sys-color-on-surface-variant);
+      flex: 1;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .spec-icon {
+      font-size: 18px;
+      color: var(--md-sys-color-secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .spec-content {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .spec-highlight {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px dashed var(--md-sys-color-outline-variant);
+      margin-top: auto;
+    }
+
+    .firmware-count {
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .detail-btn {
+      border: none;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .detail-btn:hover {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    /* Compact Table */
+    .table-container {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--elevation-1);
+    }
+
+    .responsive-table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .devices-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .devices-table th {
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .devices-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface-variant);
+      vertical-align: middle;
+    }
+
+    .devices-table tr:hover td {
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .table-device-name {
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .empty-icon {
+      font-size: 64px;
+      color: var(--md-sys-color-outline);
+    }
+
+    .empty-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .empty-desc {
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 420px;
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--elevation-3);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 20px 24px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--md-sys-color-surface-container-low);
+      flex-shrink: 0;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .modal-id-pill {
+      font-size: 12px;
+      font-family: 'Roboto Mono', monospace;
+      color: var(--md-sys-color-primary);
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      border: none;
+      background-color: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .modal-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 24px 14px 24px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .modal-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .modal-tab-btn:hover {
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .modal-tab-btn.active {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .specs-table-container {
+      overflow-x: auto;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .specs-table th {
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .specs-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      vertical-align: top;
+    }
+
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .specs-table tr:hover {
+      background: var(--md-sys-color-surface-container-low);
+    }
+
+    .specs-filter-input {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dialog-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dialog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .dialog-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-name {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .field-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
+      word-break: break-word;
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-tag {
+      font-size: 11px;
+      font-family: 'Roboto Mono', monospace;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      flex-wrap: wrap;
+    }
+
+    /* Snackbar Toast */
+    .snackbar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--elevation-3);
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .snackbar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* FAB */
+    .fab-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: none;
+      box-shadow: var(--elevation-3);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .fab-top:hover {
+      transform: scale(1.08);
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .fab-top.show {
+      display: flex;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: auto;
+    }
+
+    .mobile-filters-toggle {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .top-app-bar { height: 54px; padding: 0 12px; gap: 6px; }
+      .brand-section { min-width: 0; flex: 1; gap: 8px; }
+      .brand-icon-box { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
+      .brand-title-group { min-width: 0; flex: 1; gap: 6px; align-items: center; }
+      .brand-title { font-size: 14px; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-pill { display: none; }
+      .actions-group { gap: 6px; flex-shrink: 0; }
+      .action-btn { height: 32px; padding: 0 9px; font-size: 12px; white-space: nowrap; }
+      .icon-btn { width: 32px; height: 32px; padding: 0; justify-content: center; }
+      #btn-export-csv { width: 32px; padding: 0; justify-content: center; }
+      #btn-export-csv #ui-export-btn { display: none; }
+
+      .hero-container, .controls-wrapper, .content-area { padding-left: 12px; padding-right: 12px; }
+      .hero-container { padding-top: 14px; padding-bottom: 10px; }
+      .hero-header { margin-bottom: 12px; }
+      .hero-title { font-size: 20px; line-height: 1.25; margin-bottom: 4px; }
+      .hero-subtitle { font-size: 12px; line-height: 1.4; }
+
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+      .kpi-card { padding: 10px 12px; gap: 10px; border-radius: 14px; }
+      .kpi-icon-wrap { width: 34px; height: 34px; border-radius: 10px; }
+      .kpi-value { font-size: 16px; }
+      .kpi-label { font-size: 11px; margin-top: 1px; }
+
+      .toolbar-panel { padding: 12px; border-radius: 16px; gap: 10px; overflow: hidden; }
+      .search-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .search-input-box { flex: 1 1 auto; width: 100%; }
+      .search-input { height: 40px; font-size: 13px; padding: 0 36px 0 38px; }
+      .search-badge-kbd { display: none; }
+      .view-sort-group { width: 100%; justify-content: space-between; gap: 8px; }
+      .sort-select { flex: 1; min-width: 0; height: 36px; font-size: 12px; }
+      .segmented-btn-group { flex-shrink: 0; }
+      .segment-btn { height: 36px; padding: 0 10px; font-size: 12px; }
+
+      .mobile-filters-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background: var(--md-sys-color-surface);
+        color: var(--md-sys-color-on-surface);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .filter-section { display: none; min-width: 0; width: 100%; overflow: hidden; }
+      .filter-section.mobile-open { display: flex; }
+
+      .chip-row-group { flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; width: 100%; }
+      .chip-label { width: 100%; margin-bottom: 0; font-size: 11px; }
+      .chips-list { flex-wrap: nowrap; min-width: 0; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
+      .chips-list::-webkit-scrollbar { display: none; }
+      .filter-chip { flex-shrink: 0; padding: 5px 10px; font-size: 12px; }
+
+      .devices-grid { grid-template-columns: 1fr; gap: 12px; }
+      .device-card { padding: 16px; border-radius: 16px; }
+      .pagination-bar { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; }
+
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal-card { width: 100%; max-width: 100%; height: 90vh; max-height: 92vh; border-radius: 20px 20px 0 0; margin-top: auto; }
+      #export-modal .modal-card { height: auto; max-height: 85vh; }
+      #export-modal .modal-body { flex: none; padding-bottom: 24px; }
+      .modal-header { padding: 16px 16px 10px; }
+      .modal-title { font-size: 18px; }
+      .modal-tabs { padding: 4px 16px 12px; gap: 6px; flex-wrap: wrap; overflow-x: visible; }
+      .modal-tab-btn { padding: 6px 10px; font-size: 12px; }
+      .modal-body { padding: 14px 16px; flex: 1; min-height: 0; }
+      .specs-table thead { display: none; }
+      .specs-table, .specs-table tbody, .specs-table tr, .specs-table td { display: block; width: 100%; }
+      .specs-table tr { padding: 10px 12px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+      .specs-table tr:last-child { border-bottom: none; }
+      .specs-table td { padding: 2px 0; border-bottom: none; }
+      .specs-table td.specs-cell-key { font-size: 11px; opacity: 0.85; }
+      .specs-table td.specs-cell-label { font-size: 13px; font-weight: 600; color: var(--md-sys-color-on-surface); }
+      .specs-table td.specs-cell-val { font-size: 13px; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere; }
+      .dialog-grid { grid-template-columns: 1fr; }
+      .modal-footer { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+      .modal-footer .action-btn { flex: 1 1 auto; justify-content: center; }
+      .fab-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top App Bar -->
+  <header class="top-app-bar">
+    <div class="brand-section">
+      <div class="brand-icon-box">
+        <span class="material-symbols-outlined">router</span>
+      </div>
+      <div class="brand-title-group">
+        <span class="brand-title" id="ui-brand-title">OpenWrt Hardware Catalog</span>
+        <span class="brand-pill" id="ui-brand-count">2950 Devices</span>
+      </div>
+    </div>
+
+    <div class="actions-group">
+      <!-- Export Data Button -->
+      <button class="action-btn" id="btn-export-csv" title="Export CSV / 导出表格">
+        <span class="material-symbols-outlined" style="font-size:18px;">download</span>
+        <span id="ui-export-btn">导出 CSV</span>
+      </button>
+
+      <!-- Language Toggle -->
+      <button class="action-btn" id="lang-toggle-btn" title="Switch Language / 切换语言">
+        <span class="material-symbols-outlined" style="font-size:18px;">translate</span>
+        <span id="ui-lang-label">中文</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button class="action-btn icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+        <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-container">
+    <div class="hero-header">
+      <h1 class="hero-title" id="ui-hero-title">OpenWrt Hardware Catalog</h1>
+      <p class="hero-subtitle" id="ui-hero-subtitle">
+        全面收录 OpenWrt 当前活跃版本与 SNAPSHOT (主线) 官方支援的硬件设备，剔除已停止维护的历史老旧硬件。
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--kpi-accent: #0284c7;">
+        <div class="kpi-icon-wrap">
+          <span class="material-symbols-outlined">developer_board</span>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value" id="kpi-total">43</span>
+          <span class="kpi-label" id="ui-kpi-total">收录设备总数</span>
+        </div>
+      </div>
+
+      <div class="kpi-card" style="--kpi-accent: #059669;">
+        <div class="kpi-icon-wrap">
+          <span class="material-symbols-outlined">verified</span>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value" id="kpi-wifi7">100%</span>
+          <span class="kpi-label" id="ui-kpi-wifi7">Wi-Fi 7 标准</span>
+        </div>
+      </div>
+
+      <div class="kpi-card" style="--kpi-accent: #7c3aed;">
+        <div class="kpi-icon-wrap">
+          <span class="material-symbols-outlined">domain</span>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value" id="kpi-vendors">21</span>
+          <span class="kpi-label" id="ui-kpi-vendors">硬件制造商</span>
+        </div>
+      </div>
+
+      <div class="kpi-card" style="--kpi-accent: #ea580c;">
+        <div class="kpi-icon-wrap">
+          <span class="material-symbols-outlined">speed</span>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value" id="kpi-top-eth">10G SFP+</span>
+          <span class="kpi-label" id="ui-kpi-top-eth">最高以太网规格</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Controls & Filters Toolbar -->
+  <section class="controls-wrapper">
+    <div class="toolbar-panel">
+      <!-- Search & Sort Row -->
+      <div class="search-row">
+        <div class="search-input-box">
+          <span class="material-symbols-outlined search-leading-icon">search</span>
+          <input type="text" id="search-input" class="search-input" placeholder="快速搜索型号、厂商、SoC、网口配置..." autocomplete="off" />
+          <span class="search-badge-kbd" id="kbd-hint">⌘K</span>
+          <button id="search-clear-btn" class="search-clear-btn" title="清空搜索">
+            <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+          </button>
+        </div>
+
+        <div class="view-sort-group">
+          <!-- Sort Options -->
+          <select id="sort-select" class="sort-select" title="排序规则">
+            <option value="default">智能推荐 (高配/新标准优先)</option>
+            <option value="ram-desc">内存容量优先 (RAM 高 → 低)</option>
+            <option value="eth-desc">以太网规格优先 (10G &gt; 2.5G &gt; 1G)</option>
+            <option value="vendor-asc">厂商名称 (A - Z)</option>
+            <option value="model-asc">设备型号 (A - Z)</option>
+          </select>
+
+          <!-- View Mode Toggle -->
+          <div class="segmented-btn-group">
+            <button class="segment-btn active" id="view-cards-btn" title="卡片网格视图">
+              <span class="material-symbols-outlined" style="font-size:18px;">grid_view</span>
+              <span id="ui-view-grid">卡片</span>
+            </button>
+            <button class="segment-btn" id="view-table-btn" title="紧凑数据表格">
+              <span class="material-symbols-outlined" style="font-size:18px;">table_rows</span>
+              <span id="ui-view-table">表格</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Filters Toggle -->
+      <button class="mobile-filters-toggle" id="mobile-filters-toggle" type="button">
+        <span style="display:inline-flex; align-items:center; gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:18px; color:var(--md-sys-color-primary);">tune</span>
+          <span id="ui-mobile-filters-label">筛选条件 (Wi-Fi / 平台 / 内存 / 厂商)</span>
+        </span>
+        <span class="material-symbols-outlined" id="mobile-filters-arrow" style="font-size:18px;">expand_more</span>
+      </button>
+
+      <!-- Filters Section -->
+      <div class="filter-section" id="filter-section">
+        <!-- Wi-Fi Generation Chips -->
+        <div class="chip-row-group">
+          <span class="chip-label" id="ui-chip-wifi">Wi-Fi 规格:</span>
+          <div class="chips-list" id="wifi-chips">
+            <button class="filter-chip selected" data-type="wifi" data-val="ALL">
+              <span id="ui-chip-all-wifi">全部规格</span>
+            </button>
+            <button class="filter-chip" data-type="wifi" data-val="Wi-Fi 7">
+              Wi-Fi 7 (802.11be)
+            </button>
+            <button class="filter-chip" data-type="wifi" data-val="Wi-Fi 6">
+              Wi-Fi 6 / 6E (802.11ax)
+            </button>
+            <button class="filter-chip" data-type="wifi" data-val="Wi-Fi 5">
+              Wi-Fi 5 (802.11ac)
+            </button>
+            <button class="filter-chip" data-type="wifi" data-val="Wi-Fi 4">
+              Wi-Fi 4 (802.11n)
+            </button>
+            <button class="filter-chip" data-type="wifi" data-val="Wired">
+              <span id="ui-chip-wifi-wired">纯有线设备</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform Chips -->
+        <div class="chip-row-group">
+          <span class="chip-label" id="ui-chip-platform">平台架构:</span>
+          <div class="chips-list" id="platform-chips">
+            <button class="filter-chip selected" data-type="platform" data-val="ALL">
+              <span id="ui-chip-all-plat">全部平台</span>
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="MediaTek">
+              MediaTek
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="Qualcomm">
+              Qualcomm
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="Broadcom">
+              Broadcom
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="Realtek">
+              Realtek
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="Rockchip">
+              Rockchip
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="x86">
+              x86
+            </button>
+            <button class="filter-chip" data-type="platform" data-val="Other">
+              <span id="ui-chip-plat-other">其他</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ethernet Tier Chips -->
+        <div class="chip-row-group">
+          <span class="chip-label" id="ui-chip-eth">以太网:</span>
+          <div class="chips-list" id="eth-chips">
+            <button class="filter-chip selected" data-type="eth" data-val="ALL">
+              <span id="ui-chip-all-eth">全部端口</span>
+            </button>
+            <button class="filter-chip" data-type="eth" data-val="10G SFP+">
+              <span id="ui-chip-eth-10g">10G SFP+ 光口</span>
+            </button>
+            <button class="filter-chip" data-type="eth" data-val="2.5GbE">
+              <span id="ui-chip-eth-25g">2.5GbE 高速网口</span>
+            </button>
+            <button class="filter-chip" data-type="eth" data-val="Gigabit">
+              <span id="ui-chip-eth-1g">千兆以太网 (Gigabit)</span>
+            </button>
+            <button class="filter-chip" data-type="eth" data-val="Fast Ethernet">
+              <span id="ui-chip-eth-fe">百兆以太网 (FE)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OpenWrt Release Chips (populated dynamically from METADATA) -->
+        <div class="chip-row-group">
+          <span class="chip-label" id="ui-chip-release">支持版本:</span>
+          <div class="chips-list" id="release-chips">
+            <button class="filter-chip selected" data-type="release" data-val="ALL">
+              <span id="ui-chip-all-rel">全部版本</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RAM Size Chips -->
+        <div class="chip-row-group">
+          <span class="chip-label" id="ui-chip-ram">内存容量:</span>
+          <div class="chips-list" id="ram-chips">
+            <button class="filter-chip selected" data-type="ram" data-val="ALL">
+              <span id="ui-chip-all-ram">全部内存</span>
+            </button>
+            <button class="filter-chip" data-type="ram" data-val=">=512">
+              ≥ 512 MB
+            </button>
+            <button class="filter-chip" data-type="ram" data-val="256">
+              256 MB
+            </button>
+            <button class="filter-chip" data-type="ram" data-val="128">
+              128 MB
+            </button>
+            <button class="filter-chip" data-type="ram" data-val="<=64">
+              ≤ 64 MB
+            </button>
+          </div>
+        </div>
+
+        <!-- Vendor Chips -->
+        <div class="chip-row-group">
+          <span class="chip-label" id="ui-chip-vendor">热门厂商:</span>
+          <div class="chips-list" id="vendor-chips">
+            <button class="filter-chip selected" data-type="vendor" data-val="ALL">
+              <span id="ui-chip-all-vendor">全部厂商</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Indicator Bar -->
+      <div class="results-bar">
+        <span id="results-count-text">正在展示设备...</span>
+        <button id="reset-filters-btn" class="reset-filters-btn" style="display:none;">重置所有筛选</button>
+      </div>
+    </div>
+  </section>
+  <!-- Main Content Area -->
+  <main class="content-area">
+    <!-- Grid Mode Container -->
+    <div id="grid-view" class="devices-grid"></div>
+
+    <!-- Table Mode Container -->
+    <div id="table-view" class="table-container" style="display:none;">
+      <div class="responsive-table-wrap">
+        <table class="devices-table">
+          <thead>
+            <tr>
+              <th id="th-vendor">厂商</th>
+              <th id="th-model">型号 / 名称</th>
+              <th id="th-soc">SoC / 芯片</th>
+              <th id="th-target">Target 平台</th>
+              <th id="th-eth">以太网接口规格</th>
+              <th id="th-wifi">Wi-Fi 频段</th>
+              <th id="th-action">操作</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Material 3 Pagination Bar -->
+    <div class="pagination-bar" id="pagination-bar"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <span class="material-symbols-outlined empty-icon">search_off</span>
+      <h3 class="empty-title" id="ui-empty-title">未找到匹配的设备</h3>
+      <p class="empty-desc" id="ui-empty-desc">请尝试调整搜索关键词或重置筛选条件以查看更多设备信息。</p>
+      <button class="action-btn" id="empty-reset-btn" style="background-color: var(--md-sys-color-primary); color: #fff; border:none; margin-top:8px;">
+        <span class="material-symbols-outlined">restart_alt</span>
+        <span id="ui-empty-reset">重置筛选</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Device Details Modal Dialog -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="modal-title">Device Title</h2>
+          <span class="modal-id-pill" id="modal-id">device_id</span>
+        </div>
+        <button class="modal-close-btn" id="modal-close-btn" title="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Segmented Mode Tabs for Detail Modal -->
+      <div class="modal-tabs" id="modal-tabs">
+        <button class="modal-tab-btn active" id="tab-overview-btn" onclick="window.switchModalTab('overview')">
+          <span class="material-symbols-outlined" style="font-size:16px;">dashboard</span>
+          <span id="ui-tab-overview">规格概览</span>
+        </button>
+        <button class="modal-tab-btn" id="tab-fullspecs-btn" onclick="window.switchModalTab('fullspecs')">
+          <span class="material-symbols-outlined" style="font-size:16px;">table_chart</span>
+          <span id="ui-tab-fullspecs">全量技术参数 (ToH)</span>
+        </button>
+        <button class="modal-tab-btn" id="tab-rawjson-btn" onclick="window.switchModalTab('rawjson')">
+          <span class="material-symbols-outlined" style="font-size:16px;">code</span>
+          <span id="ui-tab-rawjson">原始数据 (JSON)</span>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+
+      <div class="modal-footer">
+        <button class="action-btn" id="btn-copy-json">
+          <span class="material-symbols-outlined" style="font-size:16px;">data_object</span>
+          <span id="ui-copy-json">复制 JSON</span>
+        </button>
+        <button class="action-btn" id="btn-modal-close" style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border:none; font-weight:600;">
+          <span id="ui-modal-close">关闭</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Format Modal Dialog -->
+  <div class="modal-backdrop" id="export-modal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header" style="border-bottom: 1px solid var(--md-sys-color-outline-variant);">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="ui-export-modal-title" style="font-size:18px;">导出当前筛选数据</h2>
+          <span class="modal-id-pill" id="export-count-pill">0 / 0</span>
+        </div>
+        <button class="modal-close-btn" id="export-modal-close-btn" title="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body" style="gap: 14px;">
+        <div style="padding: 12px 14px; border-radius: 12px; background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-size: 13px; line-height: 1.5; font-weight: 500;" id="ui-export-notice">
+          提示：仅导出当前筛选条件命中的设备数据，不会导出未选中的全部设备。
+        </div>
+        <button class="action-btn" id="btn-do-export-csv" style="height: auto; padding: 14px 16px; border-radius: 14px; justify-content: flex-start; text-align: left; gap: 12px; width: 100%; white-space: normal; align-items: flex-start;">
+          <span class="material-symbols-outlined" style="font-size: 24px; color: var(--md-sys-color-primary); flex-shrink: 0; margin-top: 2px;">table_chart</span>
+          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1;">
+            <span style="font-weight: 600; font-size: 14px;" id="ui-export-csv-title">导出为 CSV 表格 (.csv)</span>
+            <span style="font-size: 12px; color: var(--md-sys-color-on-surface-variant); font-weight: 400; line-height: 1.4;" id="ui-export-csv-desc">字段与值完全同 Full Technical Specs (ToH) 页面，适合 Excel 打开</span>
+          </div>
+        </button>
+        <button class="action-btn" id="btn-do-export-json" style="height: auto; padding: 14px 16px; border-radius: 14px; justify-content: flex-start; text-align: left; gap: 12px; width: 100%; white-space: normal; align-items: flex-start;">
+          <span class="material-symbols-outlined" style="font-size: 24px; color: var(--md-sys-color-primary); flex-shrink: 0; margin-top: 2px;">data_object</span>
+          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1;">
+            <span style="font-weight: 600; font-size: 14px;" id="ui-export-json-title">导出为 JSON 数据 (.json)</span>
+            <span style="font-size: 12px; color: var(--md-sys-color-on-surface-variant); font-weight: 400; line-height: 1.4;" id="ui-export-json-desc">数据结构完全同 Raw Data (JSON) 页面，保留完整字段与数组</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Snackbar -->
+  <div class="snackbar" id="snackbar">
+    <span class="material-symbols-outlined" style="font-size:18px;">check_circle</span>
+    <span id="snackbar-text">已复制到剪贴板</span>
+  </div>
+
+  <!-- Back to Top FAB -->
+  <button class="fab-top" id="fab-top" title="返回顶部">
+    <span class="material-symbols-outlined">arrow_upward</span>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>OpenWrt Hardware Catalog</p>
+    <p id="ui-footer-updated" style="margin-top:4px; font-size:12px; opacity:0.8;"></p>
+  </footer>
+
+  <!-- Embedded Raw Device Data (100% Standalone) -->
+  <script type="application/json" id="devices-data">
+    __EMBEDDED_JSON__
+  </script>
+  <!-- Application Logic -->
+  <script>
+    (function() {
+      // 1. Raw Data Extraction
+      const rawJsonEl = document.getElementById('devices-data');
+      const rawParsed = JSON.parse(rawJsonEl.textContent.trim());
+      const RAW_DEVICES = Array.isArray(rawParsed) ? rawParsed : (rawParsed.devices || []);
+      const METADATA = (!Array.isArray(rawParsed) && rawParsed.metadata) ? rawParsed.metadata : null;
+      const LATEST_PATCHES = (METADATA && METADATA.latest_patch_releases) ? METADATA.latest_patch_releases : {};
+      const ACTIVE_RELEASES = (() => {
+        if (METADATA && Array.isArray(METADATA.active_releases) && METADATA.active_releases.length > 0) {
+          return METADATA.active_releases;
+        }
+        const s = new Set();
+        RAW_DEVICES.forEach(d => (d.releases || []).forEach(r => s.add(r)));
+        return Array.from(s).sort((a, b) => {
+          if (a === 'SNAPSHOT') return 1;
+          if (b === 'SNAPSHOT') return -1;
+          return b.localeCompare(a, undefined, { numeric: true });
+        });
+      })();
+      const STABLE_RELEASES = ACTIVE_RELEASES.filter(r => r !== 'SNAPSHOT');
+
+      function getDeviceTitle(d) {
+        return [d.brand, d.model, d.version].filter(Boolean).join(' ').trim() || d.id;
+      }
+      function getTargetFull(d) {
+        return [d.target, d.subtarget].filter(Boolean).join('/');
+      }
+      function getWifiGen(d) {
+        const stds = (d.wifi_standards || []).join(' ');
+        if (stds.includes('Wi-Fi 8')) return 'Wi-Fi 8';
+        if (stds.includes('Wi-Fi 7')) return 'Wi-Fi 7';
+        if (stds.includes('Wi-Fi 6')) return 'Wi-Fi 6';
+        if (stds.includes('Wi-Fi 5')) return 'Wi-Fi 5';
+        if (stds.includes('Wi-Fi 4')) return 'Wi-Fi 4';
+        if (!(d.wifi_standards && d.wifi_standards.length) && !(d.wifi_bands && d.wifi_bands.length)) return 'Wired';
+        return 'Wi-Fi 4';
+      }
+      function getEthTier(d) {
+        const e = d.ethernet_summary || '';
+        if (!e) return 'Unknown';
+        if (e.includes('10G')) return '10G SFP+';
+        if (e.includes('2.5G') || e.includes('5G')) return '2.5GbE';
+        if (e.includes('100M') && !e.includes('1G') && !e.includes('SFP')) return 'Fast Ethernet';
+        return 'Gigabit';
+      }
+      function parseRamMb(d) {
+        if (!d.rammb) return 0;
+        const m = String(d.rammb).match(/\d+/);
+        return m ? parseInt(m[0], 10) : 0;
+      }
+      function formatSizeMb(val) {
+        if (!val) return '-';
+        let s = String(val).trim();
+        if (/^\d+$/.test(s)) return `${s} MB`;
+        s = s.replace(/\b(\d+)\s*(NAND|NOR|SPI-NAND|eMMC)\b/gi, '$1 MB $2');
+        const m = s.match(/^(\d+)\s*,\s*(.+)$/);
+        if (m) return `${m[1]} MB (${m[2]})`;
+        return s;
+      }
+      function formatUsbLabel(val) {
+        if (!val) return '';
+        const s = String(val).trim();
+        if (!s) return '';
+        return /^usb/i.test(s) ? s : `USB ${s}`;
+      }
+      function cleanWifiChips(chips) {
+        if (!chips || chips.length <= 1) return chips || [];
+        const hasSpecificMt = chips.some(c => /^MediaTek\s+MT\d{4}$/i.test(c));
+        const hasSpecificQca = chips.some(c => /^Qualcomm\s+(?:QCN|IPQ|QCA)\d+/i.test(c));
+        return chips.filter(c => {
+          if (hasSpecificMt && c === 'MediaTek MT7996 / MT7992 (Wi-Fi 7)') return false;
+          if (hasSpecificQca && c === 'Qualcomm QCN9274 / IPQ95xx (Wi-Fi 7)') return false;
+          return true;
+        });
+      }
+      function resolveFirmwareLink(d, fname) {
+        if (fname && (fname.startsWith('http://') || fname.startsWith('https://'))) return fname;
+        const tohUrls = [
+          d.firmwareopenwrtupgradeurl,
+          d.firmwareopenwrtinstallurl,
+          d.firmwareopenwrtsnapshotupgradeurl,
+          d.firmwareopenwrtsnapshotinstallurl
+        ].filter(Boolean);
+        const exact = tohUrls.find(u => u.endsWith('-' + fname) || u.endsWith('/' + fname));
+        if (exact) return exact;
+        if (tohUrls.length > 0) {
+          const u = tohUrls[0];
+          return u.substring(0, u.lastIndexOf('/') + 1);
+        }
+        if (d.target && d.subtarget) {
+          const rels = d.releases || [];
+          const stableRel = STABLE_RELEASES.find(r => rels.includes(r));
+          if (stableRel) {
+            const fullVer = LATEST_PATCHES[stableRel] || `${stableRel}.0`;
+            return `https://firmware-selector.openwrt.org/?version=${encodeURIComponent(fullVer)}&target=${encodeURIComponent(d.target + '/' + d.subtarget)}&id=${encodeURIComponent(d.id)}`;
+          }
+          return `https://downloads.openwrt.org/snapshots/targets/${encodeURIComponent(d.target)}/${encodeURIComponent(d.subtarget)}/`;
+        }
+        return `https://firmware-selector.openwrt.org/?id=${encodeURIComponent(d.id)}`;
+      }
+      function formatShortUrlLabel(url) {
+        try {
+          const u = new URL(url);
+          const segs = u.pathname.split('/').filter(Boolean);
+          const last = segs[segs.length - 1] || '';
+          if (/\.(bin|itb|img|tar|gz|ubi|chk|trx|zip)$/i.test(last)) {
+            return last;
+          }
+          const shortPath = u.hostname + (u.pathname && u.pathname !== '/' ? u.pathname : '');
+          return shortPath.length > 52 ? shortPath.slice(0, 49) + '...' : shortPath;
+        } catch (e) {
+          return url.length > 52 ? url.slice(0, 49) + '...' : url;
+        }
+      }
+      function getRecommendScore(d) {
+        let score = 0;
+        const wGen = getWifiGen(d);
+        if (wGen === 'Wi-Fi 8') score += 600;
+        else if (wGen === 'Wi-Fi 7') score += 500;
+        else if (wGen === 'Wi-Fi 6') score += 350;
+        else if (wGen === 'Wi-Fi 5') score += 150;
+
+        const eTier = getEthTier(d);
+        if (eTier === '10G SFP+') score += 250;
+        else if (eTier === '2.5GbE') score += 180;
+        else if (eTier === 'Gigabit') score += 60;
+
+        const ram = parseRamMb(d);
+        if (ram >= 1024) score += 120;
+        else if (ram >= 512) score += 90;
+        else if (ram >= 256) score += 50;
+
+        const rels = d.releases || [];
+        STABLE_RELEASES.forEach((r, idx) => {
+          if (rels.includes(r)) {
+            score += Math.max(10, 45 - idx * 20);
+          }
+        });
+        if (d.data_source === 'toh+source') score += 30;
+        return score;
+      }
+      function getSocFamily(d) {
+        const s = (d.cpu || '').toLowerCase();
+        const t = getTargetFull(d).toLowerCase();
+        if (s.includes('mt') || s.includes('mediatek') || s.includes('filogic') || t.includes('mediatek') || t.includes('ramips')) return 'MediaTek';
+        if (s.includes('ipq') || s.includes('qca') || s.includes('atheros') || s.includes('qualcomm') || t.includes('qualcomm') || t.includes('ipq') || t.includes('ath79')) return 'Qualcomm';
+        if (s.includes('bcm') || s.includes('broadcom') || t.includes('bcm')) return 'Broadcom';
+        if (s.includes('rtl') || s.includes('realtek') || t.includes('realtek')) return 'Realtek';
+        if (s.includes('rk') || s.includes('rockchip') || t.includes('rockchip')) return 'Rockchip';
+        if (t.includes('x86') || s.includes('intel') || s.includes('amd')) return 'x86';
+        return 'Other';
+      }
+
+      // 2. Localization Dictionary
+      const I18N = {
+        zh: {
+          brandTitle: 'OpenWrt Hardware Catalog',
+          brandCount: count => `${count} 款设备`,
+          langBtn: 'English',
+          exportBtn: '导出数据',
+          exportModalTitle: '导出已筛选设备数据',
+          exportNotice: (cnt, total) => `提示：仅导出当前筛选后的 ${cnt} 款设备数据（共 ${total} 款），不会导出未筛选项目。`,
+          exportCsvTitle: '导出为 CSV 表格 (.csv)',
+          exportCsvDesc: '表字段与值同 Full Technical Specs (ToH) 页面，适合 Excel 打开',
+          exportJsonTitle: '导出为 JSON 数据 (.json)',
+          exportJsonDesc: '数据结构同 Raw Data (JSON) 页面，保留完整原始字段与数组',
+          exportedJson: '已成功导出 JSON 数据文件！',
+          exportEmpty: '当前筛选结果为空，无法导出。',
+          heroTitle: `OpenWrt Hardware Catalog${METADATA.openwrt_min_version ? ` (${METADATA.openwrt_min_version}+)` : ''}`,
+          heroSubtitle: `全面收录 OpenWrt ${STABLE_RELEASES.join('、') || '当前活跃版本'} 及 Mainline (Snapshot) 官方支援的路由器与嵌入式网络设备，已过滤剔除淘汰不再维护的历史老旧硬件。`,
+          kpiTotal: '收录设备总数',
+          kpiWifi7: 'Wi-Fi 7/8 设备',
+          kpiVendors: '硬件品牌厂商',
+          kpiTopEth: '最高以太网规格',
+          searchPlaceholder: '快速搜索型号、厂商、SoC、网口配置、Target、SNAPSHOT...',
+          sortDefault: '智能推荐 (高配/新标准优先)',
+          sortRamDesc: '内存容量优先 (RAM 高 → 低)',
+          sortVendorAsc: '厂商名称 (A - Z)',
+          sortModelAsc: '设备型号 (A - Z)',
+          sortEthDesc: '以太网规格优先 (10G > 2.5G > 1G)',
+          viewGrid: '卡片',
+          viewTable: '表格',
+          chipWifi: 'Wi-Fi 规格:',
+          chipAllWifi: '全部规格',
+          chipPlatform: '平台架构:',
+          chipEth: '以太网:',
+          chipRelease: '支持版本:',
+          chipAllRel: '全部版本',
+          chipRam: '内存容量:',
+          chipAllRam: '全部内存',
+          chipVendor: '热门厂商:',
+          chipAllPlat: '全部平台',
+          chipAllEth: '全部端口',
+          chipAllVendor: '全部厂商',
+          chipWired: '纯有线设备',
+          chipOther: '其他',
+          chipEth10g: '10G SFP+ 光口',
+          chipEth25g: '2.5GbE 高速网口',
+          chipEth1g: '千兆以太网 (Gigabit)',
+          chipEthFe: '百兆以太网 (FE)',
+          pageFirst: '首页',
+          pagePrev: '上一页',
+          pageNext: '下一页',
+          pageLast: '末页',
+          pageSizeLabel: '每页显示:',
+          pageInfo: (page, totalPages, start, end, total) => `第 ${page} / ${totalPages} 页 (显示 ${start}-${end} / 共 ${total} 款)`,
+          resultsCount: (filtered, total) => `正在展示 ${total} 款设备中的 ${filtered} 款`,
+          resetFilters: '重置所有筛选',
+          thVendor: '厂商',
+          thModel: '型号 / 名称',
+          thSoc: 'SoC / 芯片',
+          thTarget: 'Target 平台',
+          thEth: '以太网接口规格',
+          thWifi: 'Wi-Fi 频段',
+          thAction: '操作',
+          detailBtn: '详情',
+          firmwareFiles: count => `${count} 个固件文件`,
+          emptyTitle: '未找到匹配的设备',
+          emptyDesc: '请尝试调整搜索关键词或重置筛选条件以查看更多设备信息。',
+          emptyReset: '重置筛选',
+          dialogSectionBasic: '基础规格与平台',
+          dialogSectionNet: '以太网与无线网络',
+          dialogSectionHw: '硬件接口与外设',
+          dialogSectionFw: '固件文件与软件包',
+          fieldVendor: '硬件厂商',
+          fieldModel: '型号名称',
+          fieldTarget: '目标架构 (Target)',
+          fieldSoc: 'SoC 处理器',
+          fieldCpuArch: 'CPU 架构',
+          fieldReleases: 'OpenWrt 支援版本',
+          fieldEthernet: '以太网端口配置',
+          fieldWifiBands: '无线频段',
+          fieldWifiStds: 'Wi-Fi 标准',
+          fieldWifiChips: '无线芯片',
+          fieldUsb: 'USB 接口',
+          fieldStorage: '扩展存储',
+          fieldBootloader: '引导程序 (Bootloader)',
+          fieldButtons: '物理按键',
+          fieldRam: '内存大小 (RAM)',
+          fieldFlash: '闪存容量 (Flash)',
+          fieldSwitchChip: '交换机芯片 (Switch)',
+          fieldWikiPage: '官方 Wiki 页面',
+          fieldAvailability: '市场供货状态',
+          fieldFwFiles: '固件镜像文件名',
+          tabOverview: '规格概览',
+          tabFullSpecs: '全量参数 (ToH)',
+          tabRawJson: '原始数据 (JSON)',
+          searchSpecsPlaceholder: '搜索技术属性名、字段或参数值...',
+          specsColKey: '字段名 (Key)',
+          specsColLabel: '属性名称 (Caption)',
+          specsColVal: '参数值 (Value)',
+          dialogSectionInstall: '刷机安装与救砖恢复',
+          dialogSectionLinks: '社区资源与官方页面',
+          fieldInstallMethods: '安装刷机方式',
+          fieldRecoveryMethods: '救砖恢复模式',
+          fieldComments: '设备技术说明',
+          fieldOemPage: 'OEM 官方主页',
+          fieldForumTopic: '官方论坛讨论帖',
+          fieldSerial: 'TTL 串口控制台',
+          fieldPower: '供电规格',
+          fieldCpuCores: 'CPU 核心数',
+          fieldCpuMhz: 'CPU 主频',
+          copyJson: '复制 JSON',
+          modalClose: '关闭',
+          copiedJson: '设备 JSON 规格已成功复制！',
+          exportedCsv: '已成功导出 CSV 数据表！',
+          backToTop: '返回顶部'
+        },
+        en: {
+          brandTitle: 'OpenWrt Hardware Catalog',
+          brandCount: count => `${count} Devices`,
+          langBtn: '中文',
+          exportBtn: 'Export',
+          exportModalTitle: 'Export Filtered Devices',
+          exportNotice: (cnt, total) => `Note: Only the ${cnt} currently filtered devices (out of ${total}) will be exported.`,
+          exportCsvTitle: 'Export as CSV (.csv)',
+          exportCsvDesc: 'Columns and values match Full Technical Specs (ToH)',
+          exportJsonTitle: 'Export as JSON (.json)',
+          exportJsonDesc: 'Structure matches Raw Data (JSON) with full raw fields',
+          exportedJson: 'JSON database exported successfully!',
+          exportEmpty: 'No matching devices to export.',
+          heroTitle: `OpenWrt Hardware Catalog${METADATA.openwrt_min_version ? ` (${METADATA.openwrt_min_version}+)` : ''}`,
+          heroSubtitle: `Comprehensive catalog of hardware actively supported in OpenWrt ${STABLE_RELEASES.join(', ') || 'active releases'}, and Mainline (Snapshot), with legacy end-of-life hardware excluded.`,
+          kpiTotal: 'Total Devices',
+          kpiWifi7: 'Wi-Fi 7 / 8 Devices',
+          kpiVendors: 'Hardware Vendors',
+          kpiTopEth: 'Top Ethernet Spec',
+          searchPlaceholder: 'Search devices, vendors, SoCs, ports, targets, SNAPSHOT...',
+          sortDefault: 'Recommended (Specs & Wi-Fi 7/6)',
+          sortRamDesc: 'RAM Size (High → Low)',
+          sortVendorAsc: 'Vendor Name (A - Z)',
+          sortModelAsc: 'Model Name (A - Z)',
+          sortEthDesc: 'Ethernet Priority (10G > 2.5G > 1G)',
+          viewGrid: 'Grid',
+          viewTable: 'Table',
+          chipWifi: 'Wi-Fi Gen:',
+          chipAllWifi: 'All Generations',
+          chipPlatform: 'Platform:',
+          chipEth: 'Ethernet:',
+          chipRelease: 'Releases:',
+          chipAllRel: 'All Releases',
+          chipRam: 'RAM Size:',
+          chipAllRam: 'All RAM',
+          chipVendor: 'Vendors:',
+          chipAllPlat: 'All Platforms',
+          chipAllEth: 'All Ports',
+          chipAllVendor: 'All Vendors',
+          chipWired: 'Wired Only',
+          chipOther: 'Other',
+          chipEth10g: '10G SFP+ Optical',
+          chipEth25g: '2.5GbE RJ45',
+          chipEth1g: 'Gigabit Ethernet',
+          chipEthFe: 'Fast Ethernet (100M)',
+          pageFirst: 'First',
+          pagePrev: 'Prev',
+          pageNext: 'Next',
+          pageLast: 'Last',
+          pageSizeLabel: 'Page Size:',
+          pageInfo: (page, totalPages, start, end, total) => `Page ${page} of ${totalPages} (${start}-${end} of ${total})`,
+          resultsCount: (filtered, total) => `Showing ${filtered} of ${total} devices`,
+          resetFilters: 'Reset all filters',
+          thVendor: 'Vendor',
+          thModel: 'Model / Title',
+          thSoc: 'SoC Processor',
+          thTarget: 'Target Platform',
+          thEth: 'Ethernet Configuration',
+          thWifi: 'Wi-Fi Bands',
+          thAction: 'Action',
+          detailBtn: 'Details',
+          firmwareFiles: count => `${count} firmware files`,
+          emptyTitle: 'No Matching Devices Found',
+          emptyDesc: 'Try adjusting your search query or reset filters to explore all available hardware.',
+          emptyReset: 'Reset Filters',
+          dialogSectionBasic: 'Basic Specs & Platform',
+          dialogSectionNet: 'Ethernet & Wireless Networking',
+          dialogSectionHw: 'Hardware Interfaces & Peripherals',
+          dialogSectionFw: 'Firmware Images & Packages',
+          fieldVendor: 'Vendor',
+          fieldModel: 'Model',
+          fieldTarget: 'Target Architecture',
+          fieldSoc: 'SoC Processor',
+          fieldCpuArch: 'CPU Architecture',
+          fieldReleases: 'Supported Releases',
+          fieldEthernet: 'Ethernet Configuration',
+          fieldWifiBands: 'Wi-Fi Bands',
+          fieldWifiStds: 'Wi-Fi Standards',
+          fieldWifiChips: 'Wireless Chipsets',
+          fieldUsb: 'USB Interfaces',
+          fieldStorage: 'Storage Expansion',
+          fieldBootloader: 'Bootloader',
+          fieldButtons: 'Hardware Buttons',
+          fieldRam: 'RAM Size',
+          fieldFlash: 'Flash Memory',
+          fieldSwitchChip: 'Switch Chipset',
+          fieldWikiPage: 'OpenWrt Wiki Page',
+          fieldAvailability: 'Hardware Availability',
+          fieldFwFiles: 'Firmware Binaries',
+          tabOverview: 'Overview',
+          tabFullSpecs: 'Full Technical Specs (ToH)',
+          tabRawJson: 'Raw Data (JSON)',
+          searchSpecsPlaceholder: 'Search technical attribute key or value...',
+          specsColKey: 'Field Key',
+          specsColLabel: 'Attribute Name',
+          specsColVal: 'Value',
+          dialogSectionInstall: 'Installation & Recovery',
+          dialogSectionLinks: 'Community & Official Resources',
+          fieldInstallMethods: 'Installation Methods',
+          fieldRecoveryMethods: 'Recovery Methods',
+          fieldComments: 'Technical Notes',
+          fieldOemPage: 'OEM Official Homepage',
+          fieldForumTopic: 'OpenWrt Forum Topic',
+          fieldSerial: 'Serial Console (UART)',
+          fieldPower: 'Power Supply',
+          fieldCpuCores: 'CPU Cores',
+          fieldCpuMhz: 'CPU Frequency',
+          copyJson: 'Copy JSON',
+          modalClose: 'Close',
+          copiedJson: 'Device JSON spec copied to clipboard!',
+          exportedCsv: 'CSV database exported successfully!',
+          backToTop: 'Back to Top'
+        }
+      };
+
+      // 3. State Management
+      let currentLang = localStorage.getItem('openwrt_db_lang') || 'en';
+      let currentTheme = localStorage.getItem('openwrt_db_theme') || 'dark';
+      let currentView = 'cards';
+      let searchQuery = '';
+      let selectedWifi = 'ALL';
+      let selectedPlatform = 'ALL';
+      let selectedEth = 'ALL';
+      let selectedRelease = 'ALL';
+      let selectedRam = 'ALL';
+      let selectedVendor = 'ALL';
+      let currentSort = 'default';
+      let currentPage = 1;
+      let pageSize = 36;
+      let activeModalDevice = null;
+
+      // 4. DOM Elements
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      const searchInput = document.getElementById('search-input');
+      const searchClearBtn = document.getElementById('search-clear-btn');
+      const sortSelect = document.getElementById('sort-select');
+      const viewCardsBtn = document.getElementById('view-cards-btn');
+      const viewTableBtn = document.getElementById('view-table-btn');
+      const gridViewEl = document.getElementById('grid-view');
+      const tableViewEl = document.getElementById('table-view');
+      const tableBodyEl = document.getElementById('table-body');
+      const emptyStateEl = document.getElementById('empty-state');
+      const paginationBarEl = document.getElementById('pagination-bar');
+      const resultsCountEl = document.getElementById('results-count-text');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const vendorChipsEl = document.getElementById('vendor-chips');
+      const detailModalEl = document.getElementById('detail-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const btnModalClose = document.getElementById('btn-modal-close');
+      const btnCopyJson = document.getElementById('btn-copy-json');
+      const btnExportCsv = document.getElementById('btn-export-csv');
+      const fabTop = document.getElementById('fab-top');
+      const snackbar = document.getElementById('snackbar');
+      const snackbarText = document.getElementById('snackbar-text');
+      const kbdHint = document.getElementById('kbd-hint');
+
+      // Adjust kbd hint for platform
+      if (navigator.platform && navigator.platform.toUpperCase().indexOf('MAC') >= 0) {
+        kbdHint.textContent = '⌘K';
+      } else {
+        kbdHint.textContent = 'Ctrl+K';
+      }
+
+      // 5. Theme Toggle Logic
+      function applyTheme(theme) {
+        currentTheme = theme;
+        htmlEl.setAttribute('data-theme', theme);
+        localStorage.setItem('openwrt_db_theme', theme);
+        themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+
+      // 6. Language Toggle Logic
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('openwrt_db_lang', lang);
+        htmlEl.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        const t = I18N[lang];
+
+        // Header
+        document.getElementById('ui-brand-title').textContent = t.brandTitle;
+        document.getElementById('ui-brand-count').textContent = t.brandCount(RAW_DEVICES.length);
+        document.getElementById('ui-lang-label').textContent = t.langBtn;
+        document.getElementById('ui-export-btn').textContent = t.exportBtn;
+
+        // Hero
+        document.getElementById('ui-hero-title').textContent = t.heroTitle;
+        document.getElementById('ui-hero-subtitle').textContent = t.heroSubtitle;
+        document.getElementById('ui-kpi-total').textContent = t.kpiTotal;
+        document.getElementById('ui-kpi-wifi7').textContent = t.kpiWifi7;
+        document.getElementById('ui-kpi-vendors').textContent = t.kpiVendors;
+        document.getElementById('ui-kpi-top-eth').textContent = t.kpiTopEth;
+        const footerUpdatedEl = document.getElementById('ui-footer-updated');
+        if (footerUpdatedEl && METADATA && METADATA.generated_at) {
+          footerUpdatedEl.textContent = (lang === 'zh' ? '最后更新时间：' : 'Last Updated: ') + METADATA.generated_at;
+        }
+
+        // Search & Filter Labels
+        searchInput.placeholder = t.searchPlaceholder;
+        document.getElementById('ui-view-grid').textContent = t.viewGrid;
+        document.getElementById('ui-view-table').textContent = t.viewTable;
+        const uiChipWifi = document.getElementById('ui-chip-wifi');
+        if (uiChipWifi) uiChipWifi.textContent = t.chipWifi;
+        const uiChipAllWifi = document.getElementById('ui-chip-all-wifi');
+        if (uiChipAllWifi) uiChipAllWifi.textContent = t.chipAllWifi;
+        document.getElementById('ui-chip-platform').textContent = t.chipPlatform;
+        document.getElementById('ui-chip-eth').textContent = t.chipEth;
+        const elChipRel = document.getElementById('ui-chip-release');
+        if (elChipRel) elChipRel.textContent = t.chipRelease;
+        const elChipAllRel = document.getElementById('ui-chip-all-rel');
+        if (elChipAllRel) elChipAllRel.textContent = t.chipAllRel;
+        const elChipRam = document.getElementById('ui-chip-ram');
+        if (elChipRam) elChipRam.textContent = t.chipRam;
+        const elChipAllRam = document.getElementById('ui-chip-all-ram');
+        if (elChipAllRam) elChipAllRam.textContent = t.chipAllRam;
+        document.getElementById('ui-chip-vendor').textContent = t.chipVendor;
+        document.getElementById('ui-chip-all-plat').textContent = t.chipAllPlat;
+        document.getElementById('ui-chip-all-eth').textContent = t.chipAllEth;
+        document.getElementById('ui-chip-all-vendor').textContent = t.chipAllVendor;
+        const elWired = document.getElementById('ui-chip-wifi-wired');
+        if (elWired) elWired.textContent = t.chipWired;
+        const elOther = document.getElementById('ui-chip-plat-other');
+        if (elOther) elOther.textContent = t.chipOther;
+        const elEth10g = document.getElementById('ui-chip-eth-10g');
+        if (elEth10g) elEth10g.textContent = t.chipEth10g;
+        const elEth25g = document.getElementById('ui-chip-eth-25g');
+        if (elEth25g) elEth25g.textContent = t.chipEth25g;
+        const elEth1g = document.getElementById('ui-chip-eth-1g');
+        if (elEth1g) elEth1g.textContent = t.chipEth1g;
+        const elEthFe = document.getElementById('ui-chip-eth-fe');
+        if (elEthFe) elEthFe.textContent = t.chipEthFe;
+        resetFiltersBtn.textContent = t.resetFilters;
+
+        // Sort Options
+        sortSelect.options[0].text = t.sortDefault;
+        sortSelect.options[1].text = t.sortRamDesc;
+        sortSelect.options[2].text = t.sortEthDesc;
+        sortSelect.options[3].text = t.sortVendorAsc;
+        sortSelect.options[4].text = t.sortModelAsc;
+
+        // Table Headers
+        document.getElementById('th-vendor').textContent = t.thVendor;
+        document.getElementById('th-model').textContent = t.thModel;
+        document.getElementById('th-soc').textContent = t.thSoc;
+        document.getElementById('th-target').textContent = t.thTarget;
+        document.getElementById('th-eth').textContent = t.thEth;
+        document.getElementById('th-wifi').textContent = t.thWifi;
+        document.getElementById('th-action').textContent = t.thAction;
+
+        // Empty state & Buttons
+        document.getElementById('ui-empty-title').textContent = t.emptyTitle;
+        document.getElementById('ui-empty-desc').textContent = t.emptyDesc;
+        document.getElementById('ui-empty-reset').textContent = t.emptyReset;
+        document.getElementById('ui-copy-json').textContent = t.copyJson;
+        document.getElementById('ui-modal-close').textContent = t.modalClose;
+
+        // Modal Tabs
+        const elTabOverview = document.getElementById('ui-tab-overview');
+        const elTabFullspecs = document.getElementById('ui-tab-fullspecs');
+        const elTabRawjson = document.getElementById('ui-tab-rawjson');
+        if (elTabOverview) elTabOverview.textContent = t.tabOverview;
+        if (elTabFullspecs) elTabFullspecs.textContent = t.tabFullSpecs;
+        if (elTabRawjson) elTabRawjson.textContent = t.tabRawJson;
+
+        render();
+        if (activeModalDevice) renderModalContent(activeModalDevice);
+      }
+
+      langToggleBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+      });
+
+      // 7. KPI Metrics Initialization
+      function initKpiCards() {
+        const total = RAW_DEVICES.length;
+        const wifi7Count = RAW_DEVICES.filter(d => {
+          const g = getWifiGen(d);
+          return g === 'Wi-Fi 7' || g === 'Wi-Fi 8';
+        }).length;
+        const vendorSet = new Set(RAW_DEVICES.map(d => d.brand).filter(Boolean));
+        const topEth = RAW_DEVICES.some(d => getEthTier(d) === '10G SFP+') ? '10G SFP+' :
+                       (RAW_DEVICES.some(d => getEthTier(d) === '2.5GbE') ? '2.5GbE' : 'Gigabit');
+
+        const kpiTotalEl = document.getElementById('kpi-total');
+        const kpiWifi7El = document.getElementById('kpi-wifi7');
+        const kpiVendorsEl = document.getElementById('kpi-vendors');
+        const kpiTopEthEl = document.getElementById('kpi-top-eth');
+
+        if (kpiTotalEl) kpiTotalEl.textContent = total.toLocaleString();
+        if (kpiWifi7El) kpiWifi7El.textContent = wifi7Count > 0 ? `${wifi7Count}` : '0';
+        if (kpiVendorsEl) kpiVendorsEl.textContent = vendorSet.size.toLocaleString();
+        if (kpiTopEthEl) kpiTopEthEl.textContent = topEth;
+      }
+
+      // 8. Cascading Filter Chips (Dynamic Facets)
+      function chipMatches(d, type, val) {
+        if (val === 'ALL') return true;
+        if (type === 'wifi') return getWifiGen(d) === val;
+        if (type === 'platform') return getSocFamily(d) === val;
+        if (type === 'eth') return getEthTier(d) === val;
+        if (type === 'release') return (d.releases || []).includes(val);
+        if (type === 'ram') {
+          const ram = parseRamMb(d);
+          if (ram <= 0) return false;
+          if (val === '>=512') return ram >= 512;
+          if (val === '256') return ram >= 200 && ram <= 400;
+          if (val === '128') return ram >= 100 && ram < 200;
+          if (val === '<=64') return ram <= 64;
+        }
+        if (type === 'vendor') return d.brand === val;
+        return true;
+      }
+
+      function matchesFiltersExcept(d, excludeType) {
+        if (excludeType !== 'wifi' && selectedWifi !== 'ALL' && !chipMatches(d, 'wifi', selectedWifi)) return false;
+        if (excludeType !== 'platform' && selectedPlatform !== 'ALL' && !chipMatches(d, 'platform', selectedPlatform)) return false;
+        if (excludeType !== 'eth' && selectedEth !== 'ALL' && !chipMatches(d, 'eth', selectedEth)) return false;
+        if (excludeType !== 'release' && selectedRelease !== 'ALL' && !chipMatches(d, 'release', selectedRelease)) return false;
+        if (excludeType !== 'ram' && selectedRam !== 'ALL' && !chipMatches(d, 'ram', selectedRam)) return false;
+        if (excludeType !== 'vendor' && selectedVendor !== 'ALL' && !chipMatches(d, 'vendor', selectedVendor)) return false;
+
+        const q = searchQuery.toLowerCase().trim();
+        if (q) {
+          const tokens = q.split(/\s+/).filter(Boolean);
+          const searchable = [
+            getDeviceTitle(d),
+            d.brand || '',
+            d.model || '',
+            d.cpu || '',
+            getTargetFull(d),
+            d.packagearchitecture || '',
+            getWifiGen(d),
+            (d.wifi_standards || []).join(' '),
+            d.id || '',
+            d.deviceid || '',
+            d.ethernet_summary || '',
+            d.switch || '',
+            (d.releases || []).join(' ')
+          ].join(' ').toLowerCase();
+          if (!tokens.every(token => searchable.includes(token))) return false;
+        }
+        return true;
+      }
+
+      function updateCascadingChips() {
+        // 1. Update fixed dimension chips (hide 0-match options unless currently selected)
+        ['wifi', 'platform', 'eth', 'release', 'ram'].forEach(type => {
+          const baseSet = RAW_DEVICES.filter(d => matchesFiltersExcept(d, type));
+          document.querySelectorAll(`.filter-chip[data-type="${type}"]`).forEach(btn => {
+            const val = btn.dataset.val;
+            if (val === 'ALL') return;
+            const cnt = baseSet.filter(d => chipMatches(d, type, val)).length;
+            const isSelected = btn.classList.contains('selected');
+            btn.style.display = (cnt > 0 || isSelected) ? '' : 'none';
+            let cntEl = btn.querySelector('.chip-count');
+            if (!cntEl) {
+              cntEl = document.createElement('span');
+              cntEl.className = 'chip-count';
+              btn.appendChild(document.createTextNode(' '));
+              btn.appendChild(cntEl);
+            }
+            cntEl.textContent = `(${cnt})`;
+          });
+        });
+
+        // 2. Rebuild vendor chips dynamically from devices matching all other filters
+        const vendorCounts = {};
+        RAW_DEVICES.filter(d => matchesFiltersExcept(d, 'vendor')).forEach(d => {
+          if (d.brand && d.brand !== 'Unknown') {
+            vendorCounts[d.brand] = (vendorCounts[d.brand] || 0) + 1;
+          }
+        });
+        if (selectedVendor !== 'ALL' && !vendorCounts[selectedVendor]) {
+          vendorCounts[selectedVendor] = 0;
+        }
+
+        const sortedVendors = Object.keys(vendorCounts)
+          .sort((a, b) => vendorCounts[b] - vendorCounts[a] || a.localeCompare(b))
+          .slice(0, 32);
+
+        const allVendorBtn = vendorChipsEl.querySelector('.filter-chip[data-val="ALL"]');
+        vendorChipsEl.innerHTML = '';
+        if (allVendorBtn) {
+          allVendorBtn.classList.toggle('selected', selectedVendor === 'ALL');
+          vendorChipsEl.appendChild(allVendorBtn);
+        }
+
+        sortedVendors.forEach(vendor => {
+          const btn = document.createElement('button');
+          btn.className = 'filter-chip' + (selectedVendor === vendor ? ' selected' : '');
+          btn.dataset.type = 'vendor';
+          btn.dataset.val = vendor;
+          btn.innerHTML = `${escapeHtml(vendor)} <span class="chip-count">(${vendorCounts[vendor]})</span>`;
+          vendorChipsEl.appendChild(btn);
+        });
+      }
+
+      // 9. Filter & Sort Logic
+      function getFilteredDevices() {
+        return RAW_DEVICES.filter(d => matchesFiltersExcept(d, null)).sort((a, b) => {
+          if (currentSort === 'default') {
+            const diff = getRecommendScore(b) - getRecommendScore(a);
+            if (diff !== 0) return diff;
+            return (a.brand || '').localeCompare(b.brand || '');
+          }
+          if (currentSort === 'ram-desc') {
+            const diff = parseRamMb(b) - parseRamMb(a);
+            if (diff !== 0) return diff;
+            return getRecommendScore(b) - getRecommendScore(a);
+          }
+          if (currentSort === 'vendor-asc') return (a.brand || '').localeCompare(b.brand || '');
+          if (currentSort === 'model-asc') return getDeviceTitle(a).localeCompare(getDeviceTitle(b));
+          if (currentSort === 'eth-desc') {
+            const score = item => {
+              const t = getEthTier(item);
+              return t === '10G SFP+' ? 4 : (t === '2.5GbE' ? 3 : (t === 'Gigabit' ? 2 : 1));
+            };
+            const diff = score(b) - score(a);
+            if (diff !== 0) return diff;
+            return getRecommendScore(b) - getRecommendScore(a);
+          }
+          return 0;
+        });
+      }
+
+      // 10. Render Dispatcher with Pagination
+      function render() {
+        updateCascadingChips();
+        const filtered = getFilteredDevices();
+        const t = I18N[currentLang];
+
+        if (mobileFiltersLabel) {
+          const activeCnt = [selectedWifi, selectedPlatform, selectedEth, selectedRelease, selectedRam, selectedVendor].filter(v => v !== 'ALL').length;
+          const baseLbl = currentLang === 'zh' ? '筛选条件 (Wi-Fi / 平台 / 内存 / 厂商)' : 'Filters (Wi-Fi / Platform / RAM / Vendor)';
+          mobileFiltersLabel.textContent = activeCnt > 0 ? `${baseLbl} • ${activeCnt}` : baseLbl;
+        }
+
+        resultsCountEl.textContent = t.resultsCount(filtered.length, RAW_DEVICES.length);
+        const hasFilters = searchQuery || selectedWifi !== 'ALL' || selectedPlatform !== 'ALL' || selectedEth !== 'ALL' || selectedRelease !== 'ALL' || selectedRam !== 'ALL' || selectedVendor !== 'ALL' || currentSort !== 'default';
+        resetFiltersBtn.style.display = hasFilters ? 'inline-block' : 'none';
+
+        if (filtered.length === 0) {
+          gridViewEl.style.display = 'none';
+          tableViewEl.style.display = 'none';
+          if (paginationBarEl) paginationBarEl.style.display = 'none';
+          emptyStateEl.style.display = 'flex';
+          return;
+        }
+
+        emptyStateEl.style.display = 'none';
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIndex = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(startIndex, startIndex + pageSize);
+
+        if (currentView === 'cards') {
+          gridViewEl.style.display = 'grid';
+          tableViewEl.style.display = 'none';
+          renderGrid(pageItems);
+        } else {
+          gridViewEl.style.display = 'none';
+          tableViewEl.style.display = 'block';
+          renderTable(pageItems);
+        }
+
+        renderPagination(filtered.length, totalPages);
+      }
+
+      function renderPagination(totalItems, totalPages) {
+        if (!paginationBarEl) return;
+        if (totalItems <= pageSize && currentPage === 1) {
+          paginationBarEl.style.display = 'none';
+          return;
+        }
+        paginationBarEl.style.display = 'flex';
+        const t = I18N[currentLang];
+        const start = Math.min((currentPage - 1) * pageSize + 1, totalItems);
+        const end = Math.min(currentPage * pageSize, totalItems);
+
+        paginationBarEl.innerHTML = `
+          <div class="page-info">${t.pageInfo(currentPage, totalPages, start, end, totalItems)}</div>
+          <div class="page-controls">
+            <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="window.changePage(1)" title="${t.pageFirst}">
+              <span class="material-symbols-outlined">first_page</span>
+            </button>
+            <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="window.changePage(${currentPage - 1})" title="${t.pagePrev}">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <span class="page-num-badge">${currentPage} / ${totalPages}</span>
+            <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="window.changePage(${currentPage + 1})" title="${t.pageNext}">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+            <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="window.changePage(${totalPages})" title="${t.pageLast}">
+              <span class="material-symbols-outlined">last_page</span>
+            </button>
+          </div>
+          <div class="page-size-wrap">
+            <span style="font-size:12px; color:var(--md-sys-color-outline);">${t.pageSizeLabel}</span>
+            <select class="page-size-select" onchange="window.changePageSize(Number(this.value))">
+              <option value="24" ${pageSize === 24 ? 'selected' : ''}>24</option>
+              <option value="36" ${pageSize === 36 ? 'selected' : ''}>36</option>
+              <option value="48" ${pageSize === 48 ? 'selected' : ''}>48</option>
+              <option value="96" ${pageSize === 96 ? 'selected' : ''}>96</option>
+            </select>
+          </div>
+        `;
+      }
+
+      window.changePage = function(page) {
+        currentPage = page;
+        render();
+        window.scrollTo({ top: document.querySelector('.controls-wrapper').offsetTop - 60, behavior: 'smooth' });
+      };
+
+      window.changePageSize = function(size) {
+        pageSize = size;
+        currentPage = 1;
+        render();
+      };
+
+      // 11. Render Grid Cards View
+      function renderGrid(devices) {
+        const t = I18N[currentLang];
+        gridViewEl.innerHTML = devices.map(d => {
+          const title = getDeviceTitle(d);
+          const tgtFull = getTargetFull(d);
+          const wGen = getWifiGen(d);
+          const eTier = getEthTier(d);
+          const eth = d.ethernet_summary || '-';
+          const storage = d.sataports || '';
+          const usb = d.usbports || '';
+          const wifiBands = (d.wifi_bands || []).join(' / ') || (wGen === 'Wired' ? (currentLang === 'zh' ? '有线网口 (无无线)' : 'Wired Only') : '-');
+          const fwCount = (d.firmware_files || []).length;
+          const rels = d.releases || [];
+          const topRel = STABLE_RELEASES.find(r => rels.includes(r)) || rels[0] || '';
+          const cpuMeta = [d.cpu || '-', d.cpucores ? `${d.cpucores}C` : '', d.cpumhz ? `${d.cpumhz}MHz` : ''].filter(Boolean).join(' • ');
+          const flashFormatted = d.flashmb ? formatSizeMb(d.flashmb) : '';
+          const flashCardStr = flashFormatted
+            ? (/(NAND|NOR|eMMC|microSD)/i.test(flashFormatted) ? flashFormatted : `${flashFormatted} Flash`)
+            : '';
+          const memFlash = (d.rammb || d.flashmb)
+            ? [d.rammb ? `${formatSizeMb(d.rammb)} RAM` : '', flashCardStr].filter(Boolean).join(' • ')
+            : (storage || '-');
+
+          let speedBadgeHtml = '';
+          if (eTier === '10G SFP+') {
+            speedBadgeHtml = '<span class="speed-tag-10g">10G SFP+</span>';
+          } else if (eTier === '2.5GbE') {
+            speedBadgeHtml = '<span class="speed-tag-25g">2.5GbE</span>';
+          } else if (eTier === 'Fast Ethernet') {
+            speedBadgeHtml = '<span class="speed-tag-fe">FE</span>';
+          }
+
+          let wifiPillClass = 'wifi-pill-5';
+          let wifiPillIcon = 'wifi';
+          let wifiPillLabel = wGen || 'Wi-Fi 5';
+          if (wGen === 'Wi-Fi 8') {
+            wifiPillClass = 'wifi-pill-8';
+          } else if (wGen === 'Wi-Fi 7') {
+            wifiPillClass = 'wifi-pill-7';
+          } else if (wGen === 'Wi-Fi 6') {
+            wifiPillClass = 'wifi-pill-6';
+          } else if (wGen === 'Wi-Fi 4') {
+            wifiPillClass = 'wifi-pill-4';
+          } else if (wGen === 'Wired') {
+            wifiPillClass = 'wifi-pill-wired';
+            wifiPillIcon = 'settings_ethernet';
+            wifiPillLabel = currentLang === 'zh' ? '纯有线' : 'Wired';
+          }
+
+          return `
+            <div class="device-card" onclick="window.openDeviceModal('${d.id}')">
+              <div class="card-top">
+                <div class="badges-wrap">
+                  <span class="vendor-badge">
+                    <span class="material-symbols-outlined" style="font-size:14px;">apartment</span>
+                    ${escapeHtml(d.brand)}
+                  </span>
+                  <span class="wifi-pill ${wifiPillClass}">
+                    <span class="material-symbols-outlined" style="font-size:14px;">${wifiPillIcon}</span>
+                    ${escapeHtml(wifiPillLabel)}
+                  </span>
+                  ${topRel ? `<span class="tech-tag" style="font-size:11px; padding:2px 7px; font-weight:600;">${escapeHtml(topRel)}</span>` : ''}
+                </div>
+                ${speedBadgeHtml}
+              </div>
+
+              <div class="card-title">${escapeHtml(title)}</div>
+              <div style="font-size:11px; font-family:monospace; color:var(--md-sys-color-outline); margin:-6px 0 8px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(d.id)}</div>
+              <div class="card-soc-tag">${escapeHtml(cpuMeta)}</div>
+
+              <div class="card-specs-list">
+                <div class="spec-item">
+                  <span class="material-symbols-outlined spec-icon">lan</span>
+                  <div class="spec-content">
+                    <span class="spec-highlight">${escapeHtml(eth)}</span>
+                  </div>
+                </div>
+
+                <div class="spec-item">
+                  <span class="material-symbols-outlined spec-icon">storage</span>
+                  <div class="spec-content">${escapeHtml(memFlash)}</div>
+                </div>
+
+                <div class="spec-item">
+                  <span class="material-symbols-outlined spec-icon">memory</span>
+                  <div class="spec-content">${escapeHtml(tgtFull)}${d.packagearchitecture ? ' • ' + escapeHtml(d.packagearchitecture) : ''}</div>
+                </div>
+
+                <div class="spec-item">
+                  <span class="material-symbols-outlined spec-icon">${wGen === 'Wired' ? 'settings_ethernet' : 'wifi'}</span>
+                  <div class="spec-content">${escapeHtml(wifiBands)}</div>
+                </div>
+
+                ${usb ? `
+                <div class="spec-item">
+                  <span class="material-symbols-outlined spec-icon">usb</span>
+                  <div class="spec-content">${escapeHtml(formatUsbLabel(usb))}</div>
+                </div>` : ''}
+              </div>
+
+              <div class="card-footer">
+                <span class="firmware-count">
+                  <span class="material-symbols-outlined" style="font-size:16px;">download_done</span>
+                  ${t.firmwareFiles(fwCount)}
+                </span>
+                <button class="detail-btn" onclick="event.stopPropagation(); window.openDeviceModal('${d.id}')">
+                  ${t.detailBtn}
+                  <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 12. Render Table View
+      function renderTable(devices) {
+        const t = I18N[currentLang];
+        tableBodyEl.innerHTML = devices.map(d => {
+          const title = getDeviceTitle(d);
+          const tgtFull = getTargetFull(d);
+          const wGen = getWifiGen(d);
+          const eth = d.ethernet_summary || '-';
+          const wifiBands = (d.wifi_bands || []).join(', ') || (wGen === 'Wired' ? (currentLang === 'zh' ? '有线网口' : 'Wired Only') : '-');
+
+          return `
+            <tr onclick="window.openDeviceModal('${d.id}')" style="cursor:pointer;">
+              <td><span class="vendor-badge">${escapeHtml(d.brand)}</span></td>
+              <td class="table-device-name">
+                <div style="font-weight:600;">${escapeHtml(title)}</div>
+                <div style="font-size:11px; color:var(--md-sys-color-outline); margin-top:2px;">${escapeHtml(wGen)}</div>
+              </td>
+              <td><span class="card-soc-tag" style="padding:2px 6px;">${escapeHtml(d.cpu || '-')}</span></td>
+              <td><code>${escapeHtml(tgtFull)}</code></td>
+              <td><strong>${escapeHtml(eth)}</strong></td>
+              <td>${escapeHtml(wifiBands)}</td>
+              <td>
+                <button class="detail-btn" onclick="event.stopPropagation(); window.openDeviceModal('${d.id}')">
+                  ${t.detailBtn}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 10. Device Details Modal Dialog & ToH Field Dictionary
+      let currentModalTab = 'overview';
+
+      const TOH_FIELD_LABELS = {
+        deviceid: { zh: '设备全局标识', en: 'Device ID' },
+        audioports: { zh: '音频接口', en: 'Audio Ports' },
+        availability: { zh: '市场状态', en: 'Availability' },
+        bluetooth: { zh: '蓝牙模块', en: 'Bluetooth' },
+        bootloader: { zh: '引导程序', en: 'Bootloader' },
+        brand: { zh: '厂商品牌', en: 'Brand' },
+        buttoncount: { zh: '物理按键数', en: 'Button Count' },
+        cpu: { zh: 'SoC 处理器', en: 'CPU / SoC' },
+        cpucores: { zh: 'CPU 核心数', en: 'CPU Cores' },
+        cpumhz: { zh: 'CPU 主频 (MHz)', en: 'CPU Clock (MHz)' },
+        commentinstallation: { zh: '安装刷机备注', en: 'Installation Notes' },
+        commentrecovery: { zh: '恢复救砖备注', en: 'Recovery Notes' },
+        comments: { zh: '通用技术说明', en: 'General Notes' },
+        commentsavports: { zh: '音视频接口说明', en: 'AV Ports Notes' },
+        commentsusbsataports: { zh: 'USB / SATA 接口说明', en: 'USB / SATA Notes' },
+        commentsnetworkports: { zh: '网络接口说明', en: 'Network Ports Notes' },
+        detachableantennas: { zh: '可拆卸天线', en: 'Detachable Antennas' },
+        devicepage: { zh: '官方硬件页面 (ToH Wiki)', en: 'Device Page (Wiki)' },
+        devicetype: { zh: '设备类型', en: 'Device Type' },
+        ethernet100mports: { zh: '百兆网口数 (100M)', en: '100M Ethernet Ports' },
+        ethernet10gports: { zh: '万兆网口数 (10G)', en: '10G Ethernet Ports' },
+        ethernet1gports: { zh: '千兆网口数 (1G)', en: '1G Ethernet Ports' },
+        ethernet2_5gports: { zh: '2.5G 网口数 (2.5G)', en: '2.5G Ethernet Ports' },
+        ethernet5gports: { zh: '5G 网口数 (5G)', en: '5G Ethernet Ports' },
+        fccid: { zh: 'FCC 认证 ID', en: 'FCC ID' },
+        firmwareoemstockurl: { zh: '原厂固件下载链接', en: 'OEM Stock Firmware URL' },
+        firmwareopenwrtinstallurl: { zh: 'OpenWrt 首次安装固件', en: 'OpenWrt Install URL' },
+        firmwareopenwrtupgradeurl: { zh: 'OpenWrt 升级固件', en: 'OpenWrt Upgrade URL' },
+        firmwareopenwrtsnapshotinstallurl: { zh: 'Snapshot 首次安装固件', en: 'Snapshot Install URL' },
+        firmwareopenwrtsnapshotupgradeurl: { zh: 'Snapshot 升级固件', en: 'Snapshot Upgrade URL' },
+        flashmb: { zh: '闪存容量 (MB)', en: 'Flash Size (MB)' },
+        forumsearch: { zh: '论坛关键词搜索', en: 'Forum Search' },
+        gpios: { zh: 'GPIO 引脚说明', en: 'GPIOs' },
+        gitsearch: { zh: 'Git 代码搜索', en: 'Git Search' },
+        installationmethods: { zh: '支持的安装方式', en: 'Installation Methods' },
+        jtag: { zh: 'JTAG 调试引脚', en: 'JTAG' },
+        ledcount: { zh: 'LED 指示灯数', en: 'LED Count' },
+        model: { zh: '设备型号', en: 'Model' },
+        modem: { zh: '基带调制解调器', en: 'Modem' },
+        oemdevicehomepageurl: { zh: '厂商官方产品主页', en: 'OEM Product Homepage' },
+        owrt_forum_topic_url: { zh: '官方论坛讨论专帖', en: 'OpenWrt Forum Topic' },
+        outdoor: { zh: '户外防尘防水设计', en: 'Outdoor Rated' },
+        packagearchitecture: { zh: '软件包目标架构', en: 'Package Architecture' },
+        phoneports: { zh: '电话接口 (RJ11/FXS)', en: 'Phone Ports' },
+        picture: { zh: '设备外观图', en: 'Picture' },
+        powersupply: { zh: '供电电源规格', en: 'Power Supply' },
+        rammb: { zh: '内存容量 (MB)', en: 'RAM Size (MB)' },
+        recoverymethods: { zh: '救砖恢复方式', en: 'Recovery Methods' },
+        sataports: { zh: 'SATA 硬盘接口', en: 'SATA Ports' },
+        sfp_ports: { zh: '千兆光口数 (SFP)', en: 'SFP Ports' },
+        sfp_plus_ports: { zh: '万兆光口数 (SFP+)', en: 'SFP+ Ports' },
+        serial: { zh: '串口控制台 (Serial)', en: 'Serial Support' },
+        serialconnectionparameters: { zh: '串口波特率参数', en: 'Serial Parameters' },
+        serialconnectionvoltage: { zh: '串口工作电平', en: 'Serial Voltage' },
+        subtarget: { zh: 'OpenWrt 子目标 (Subtarget)', en: 'Subtarget' },
+        supportedcurrentrel: { zh: '当前支持的正式版本', en: 'Supported Current Rel' },
+        supportedsincecommit: { zh: '支持起始 Commit', en: 'Supported Since Commit' },
+        supportedsincerel: { zh: '支持起始版本', en: 'Supported Since Release' },
+        switch: { zh: '交换机芯片 (Switch)', en: 'Switch Chipset' },
+        target: { zh: 'OpenWrt 目标架构 (Target)', en: 'Target Platform' },
+        usbports: { zh: 'USB 物理接口', en: 'USB Ports' },
+        unsupported_functions: { zh: '暂不支持的功能', en: 'Unsupported Functions' },
+        vlan: { zh: 'VLAN 支持', en: 'VLAN Support' },
+        version: { zh: '硬件版本 (Revision)', en: 'Hardware Version' },
+        videoports: { zh: '视频输出接口', en: 'Video Ports' },
+        wlan24ghz: { zh: '2.4GHz 无线射频', en: '2.4GHz Wireless' },
+        wlan50ghz: { zh: '5.0GHz 无线射频', en: '5.0GHz Wireless' },
+        wlan60ghz: { zh: '60GHz 无线射频', en: '60GHz Wireless' },
+        wlan600ghz: { zh: '6.0GHz (Wi-Fi 6E/7) 射频', en: '6.0GHz Wireless' },
+        wlancomments: { zh: '无线网络备注', en: 'Wireless Comments' },
+        wlanhardware: { zh: '无线射频芯片型号', en: 'Wireless Hardware' },
+        wlandriver: { zh: '无线内核驱动', en: 'Wireless Driver' },
+        whereavailable: { zh: '销售区域', en: 'Where Available' },
+        wikideviurl: { zh: 'WikiDevi 档案链接', en: 'WikiDevi URL' }
+      };
+
+      window.switchModalTab = function(tab) {
+        currentModalTab = tab;
+        const btnOverview = document.getElementById('tab-overview-btn');
+        const btnFullspecs = document.getElementById('tab-fullspecs-btn');
+        const btnRawjson = document.getElementById('tab-rawjson-btn');
+        if (btnOverview) btnOverview.classList.toggle('active', tab === 'overview');
+        if (btnFullspecs) btnFullspecs.classList.toggle('active', tab === 'fullspecs');
+        if (btnRawjson) btnRawjson.classList.toggle('active', tab === 'rawjson');
+        if (activeModalDevice) renderModalContent(activeModalDevice);
+      };
+
+      window.filterSpecsTable = function(query) {
+        const rows = document.querySelectorAll('#specs-table tbody tr');
+        const q = (query || '').toLowerCase().trim();
+        rows.forEach(r => {
+          if (!q) {
+            r.style.display = '';
+          } else {
+            const searchData = r.getAttribute('data-search') || '';
+            r.style.display = searchData.includes(q) ? '' : 'none';
+          }
+        });
+      };
+
+      window.openDeviceModal = function(id) {
+        const dev = RAW_DEVICES.find(d => d.id === id);
+        if (!dev) return;
+        activeModalDevice = dev;
+        window.switchModalTab('overview');
+        detailModalEl.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      function closeModal() {
+        detailModalEl.classList.remove('active');
+        document.body.style.overflow = '';
+        activeModalDevice = null;
+      }
+
+      function renderModalContent(d) {
+        const t = I18N[currentLang];
+        document.getElementById('modal-title').textContent = getDeviceTitle(d);
+        document.getElementById('modal-id').textContent = `ID: ${d.id}${d.deviceid && d.deviceid !== d.id ? ` • ToH: ${d.deviceid}` : ''}`;
+        const modalBody = document.getElementById('modal-body');
+
+        if (currentModalTab === 'rawjson') {
+          modalBody.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:8px; height:100%;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500;">
+                  JSON Payload (${Object.keys(d).length} properties)
+                </span>
+              </div>
+              <pre style="background:var(--md-sys-color-surface-container); color:var(--md-sys-color-on-surface); padding:14px; border-radius:12px; font-size:12px; line-height:1.5; overflow:auto; flex:1; min-height:0; border:1px solid var(--md-sys-color-outline-variant); font-family:monospace; margin:0; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;"><code>${escapeHtml(JSON.stringify(d, null, 2))}</code></pre>
+            </div>
+          `;
+          return;
+        }
+
+        if (currentModalTab === 'fullspecs') {
+          const allKeys = Object.keys(d).sort();
+
+          const rowsHtml = allKeys.map(k => {
+            const rawVal = d[k];
+            if (rawVal === undefined || rawVal === null || rawVal === '') return '';
+            let valStr = '';
+            if (Array.isArray(rawVal)) {
+              valStr = rawVal.join(', ');
+            } else if (typeof rawVal === 'object') {
+              valStr = JSON.stringify(rawVal);
+            } else {
+              valStr = String(rawVal);
+            }
+            if (!valStr || valStr === '-' || valStr.toLowerCase() === 'null') return '';
+
+            const labelObj = TOH_FIELD_LABELS[k.toLowerCase()];
+            const labelStr = labelObj ? (currentLang === 'zh' ? labelObj.zh : labelObj.en) : k;
+
+            let formattedVal = escapeHtml(valStr);
+            if (valStr.startsWith('http://') || valStr.startsWith('https://')) {
+              const shortLbl = formatShortUrlLabel(valStr);
+              formattedVal = `<a href="${escapeHtml(valStr)}" title="${escapeHtml(valStr)}" target="_blank" rel="noopener noreferrer" style="color:var(--md-sys-color-primary); word-break:break-word; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"><span class="material-symbols-outlined" style="font-size:14px; flex-shrink:0;">open_in_new</span> <span>${escapeHtml(shortLbl)}</span></a>`;
+            }
+
+            const searchIndex = `${k.toLowerCase()} ${labelStr.toLowerCase()} ${valStr.toLowerCase()}`;
+
+            return `
+              <tr data-search="${escapeHtml(searchIndex)}">
+                <td class="specs-cell-key" style="font-family:monospace; font-size:12px; font-weight:600; color:var(--md-sys-color-primary);">${escapeHtml(k)}</td>
+                <td class="specs-cell-label" style="font-weight:500;">${escapeHtml(labelStr)}</td>
+                <td class="specs-cell-val" style="word-break:break-word; overflow-wrap:anywhere;">${formattedVal}</td>
+              </tr>
+            `;
+          }).filter(Boolean).join('');
+
+          modalBody.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; align-items:center; gap:8px; background:var(--md-sys-color-surface-container); border:1px solid var(--md-sys-color-outline-variant); border-radius:10px; padding:6px 12px;">
+                <span class="material-symbols-outlined" style="color:var(--md-sys-color-on-surface-variant); font-size:18px;">search</span>
+                <input type="text" id="specs-filter-input" placeholder="${t.searchSpecsPlaceholder}" style="border:none; outline:none; background:transparent; width:100%; font-size:13px; color:var(--md-sys-color-on-surface);" oninput="window.filterSpecsTable(this.value)" />
+              </div>
+              <div class="specs-table-container">
+                <table class="specs-table" id="specs-table">
+                  <thead>
+                    <tr>
+                      <th style="width:28%;">${t.specsColKey}</th>
+                      <th style="width:32%;">${t.specsColLabel}</th>
+                      <th style="width:40%;">${t.specsColVal}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Overview Tab (default, ToH-first)
+        const eth = d.ethernet_summary || '-';
+        const storage = d.sataports || '';
+        const usb = d.usbports || '';
+        const bootloader = d.bootloader || '';
+        const buttons = d.buttoncount || '';
+        const chips = cleanWifiChips(d.wifi_chips || []);
+        const fwFiles = d.firmware_files || [];
+        const tgtFull = getTargetFull(d);
+
+        modalBody.innerHTML = `
+          <div>
+            <div class="dialog-section-title">
+              <span class="material-symbols-outlined">memory</span>
+              ${t.dialogSectionBasic}
+            </div>
+            <div class="dialog-grid">
+              <div class="dialog-field"><span class="field-name">${t.fieldVendor}</span><span class="field-val">${escapeHtml(d.brand)}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldModel}</span><span class="field-val">${escapeHtml(d.model)}${d.version ? ` (${escapeHtml(d.version)})` : ''}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldSoc}</span><span class="field-val" style="color:var(--md-sys-color-primary); font-weight:600;">${escapeHtml(d.cpu || '-')}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldCpuArch}</span><span class="field-val">${escapeHtml(d.packagearchitecture || '-')}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldTarget}</span><span class="field-val"><code>${escapeHtml(tgtFull || '-')}</code></span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldBootloader}</span><span class="field-val">${escapeHtml(bootloader || '-')}</span></div>
+              ${d.cpucores ? `<div class="dialog-field"><span class="field-name">${t.fieldCpuCores}</span><span class="field-val">${escapeHtml(d.cpucores)}</span></div>` : ''}
+              ${d.cpumhz ? `<div class="dialog-field"><span class="field-name">${t.fieldCpuMhz}</span><span class="field-val">${escapeHtml(d.cpumhz)} MHz</span></div>` : ''}
+              <div class="dialog-field"><span class="field-name">${t.fieldAvailability}</span><span class="field-val">${escapeHtml(d.availability || '-')}</span></div>
+              <div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldReleases}</span><div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">${(d.releases || []).map(r => `<span class="tech-tag" style="background-color:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); font-weight:600;"><span class="material-symbols-outlined" style="font-size:12px; vertical-align:middle;">verified</span> OpenWrt ${escapeHtml(r)}</span>`).join('')}</div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="dialog-section-title">
+              <span class="material-symbols-outlined">wifi</span>
+              ${t.dialogSectionNet}
+            </div>
+            <div class="dialog-grid">
+              <div class="dialog-field" style="grid-column: 1 / -1;">
+                <span class="field-name">${t.fieldEthernet}</span>
+                <span class="field-val" style="font-size:14px; color:var(--md-sys-color-primary); font-weight:600;">${escapeHtml(eth)}</span>
+              </div>
+              ${d.switch ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldSwitchChip}</span><span class="field-val" style="font-weight:600;">${escapeHtml(d.switch)}</span></div>` : ''}
+              <div class="dialog-field"><span class="field-name">${t.fieldWifiStds}</span><span class="field-val">${escapeHtml((d.wifi_standards || []).join(', ') || '-')}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldWifiBands}</span><span class="field-val">${escapeHtml((d.wifi_bands || []).join(' / ') || '-')}</span></div>
+              ${chips.length > 0 ? `
+              <div class="dialog-field" style="grid-column: 1 / -1;">
+                <span class="field-name">${t.fieldWifiChips}</span>
+                <div class="tags-cloud" style="margin-top:4px;">
+                  ${chips.map(c => `<span class="tech-tag">${escapeHtml(c)}</span>`).join('')}
+                </div>
+              </div>` : ''}
+            </div>
+          </div>
+
+          <div>
+            <div class="dialog-section-title">
+              <span class="material-symbols-outlined">settings_input_composite</span>
+              ${t.dialogSectionHw}
+            </div>
+            <div class="dialog-grid">
+              <div class="dialog-field"><span class="field-name">${t.fieldRam}</span><span class="field-val" style="color:var(--md-sys-color-primary); font-weight:600;">${escapeHtml(formatSizeMb(d.rammb))}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldFlash}</span><span class="field-val" style="color:var(--md-sys-color-primary); font-weight:600;">${escapeHtml(formatSizeMb(d.flashmb))}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldUsb}</span><span class="field-val">${escapeHtml(formatUsbLabel(usb) || '-')}</span></div>
+              <div class="dialog-field"><span class="field-name">${t.fieldStorage}</span><span class="field-val">${escapeHtml(storage || '-')}</span></div>
+              ${(d.serialconnectionparameters || d.serialconnectionvoltage) ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldSerial}</span><span class="field-val">${escapeHtml([d.serialconnectionparameters, d.serialconnectionvoltage].filter(Boolean).join(' @ '))}</span></div>` : ''}
+              ${d.powersupply ? `<div class="dialog-field"><span class="field-name">${t.fieldPower}</span><span class="field-val">${escapeHtml(d.powersupply)}</span></div>` : ''}
+              <div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldButtons}</span><span class="field-val">${escapeHtml(buttons || '-')}</span></div>
+            </div>
+          </div>
+
+          ${(d.installationmethods || d.recoverymethods || d.commentinstallation || d.commentrecovery || d.comments) ? `
+          <div>
+            <div class="dialog-section-title">
+              <span class="material-symbols-outlined">build</span>
+              ${t.dialogSectionInstall}
+            </div>
+            <div class="dialog-grid">
+              ${d.installationmethods ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldInstallMethods}</span><span class="field-val" style="font-weight:600;">${escapeHtml(d.installationmethods)}</span></div>` : ''}
+              ${d.commentinstallation ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldInstallMethods} (${t.fieldComments})</span><span class="field-val">${escapeHtml(d.commentinstallation)}</span></div>` : ''}
+              ${d.recoverymethods ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldRecoveryMethods}</span><span class="field-val" style="font-weight:600;">${escapeHtml(d.recoverymethods)}</span></div>` : ''}
+              ${d.commentrecovery ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldRecoveryMethods} (${t.fieldComments})</span><span class="field-val">${escapeHtml(d.commentrecovery)}</span></div>` : ''}
+              ${d.comments ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldComments}</span><span class="field-val">${escapeHtml(d.comments)}</span></div>` : ''}
+            </div>
+          </div>` : ''}
+
+          ${(d.devicepage || d.owrt_forum_topic_url || d.oemdevicehomepageurl || d.gitsearch) ? `
+          <div>
+            <div class="dialog-section-title">
+              <span class="material-symbols-outlined">link</span>
+              ${t.dialogSectionLinks}
+            </div>
+            <div class="dialog-grid">
+              ${d.devicepage ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldWikiPage}</span><span class="field-val"><a href="${d.devicepage}" title="${escapeHtml(d.devicepage)}" target="_blank" rel="noopener noreferrer" style="color:var(--md-sys-color-primary); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"><span class="material-symbols-outlined" style="font-size:14px; flex-shrink:0;">open_in_new</span> ${escapeHtml(formatShortUrlLabel(d.devicepage))}</a></span></div>` : ''}
+              ${d.owrt_forum_topic_url ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldForumTopic}</span><span class="field-val"><a href="${d.owrt_forum_topic_url}" title="${escapeHtml(d.owrt_forum_topic_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--md-sys-color-primary); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"><span class="material-symbols-outlined" style="font-size:14px; flex-shrink:0;">forum</span> ${escapeHtml(formatShortUrlLabel(d.owrt_forum_topic_url))}</a></span></div>` : ''}
+              ${d.oemdevicehomepageurl ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">${t.fieldOemPage}</span><span class="field-val"><a href="${d.oemdevicehomepageurl}" title="${escapeHtml(d.oemdevicehomepageurl)}" target="_blank" rel="noopener noreferrer" style="color:var(--md-sys-color-primary); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"><span class="material-symbols-outlined" style="font-size:14px; flex-shrink:0;">public</span> ${escapeHtml(formatShortUrlLabel(d.oemdevicehomepageurl))}</a></span></div>` : ''}
+              ${d.gitsearch ? `<div class="dialog-field" style="grid-column: 1 / -1;"><span class="field-name">Git Search</span><span class="field-val"><a href="https://github.com/openwrt/openwrt/search?q=${encodeURIComponent(d.gitsearch)}" target="_blank" rel="noopener noreferrer" style="color:var(--md-sys-color-primary); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"><span class="material-symbols-outlined" style="font-size:14px;">open_in_new</span> <code>${escapeHtml(d.gitsearch)}</code></a></span></div>` : ''}
+            </div>
+          </div>` : ''}
+
+          <div>
+            <div class="dialog-section-title">
+              <span class="material-symbols-outlined">folder_zip</span>
+              ${t.dialogSectionFw}
+            </div>
+            <div class="dialog-grid">
+              <div class="dialog-field" style="grid-column: 1 / -1;">
+                <span class="field-name">${t.fieldFwFiles} (${fwFiles.length})</span>
+                <div class="tags-cloud" style="margin-top:6px;">
+                  ${fwFiles.map(f => {
+                    const href = resolveFirmwareLink(d, f);
+                    return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="tech-tag" style="background-color:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); text-decoration:none; display:inline-flex; align-items:center; gap:4px; cursor:pointer;"><span class="material-symbols-outlined" style="font-size:12px;">download</span> ${escapeHtml(f)} <span class="material-symbols-outlined" style="font-size:11px; opacity:0.75;">open_in_new</span></a>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // 11. Toast Snackbar Helper
+      function showToast(msg) {
+        snackbarText.textContent = msg;
+        snackbar.classList.add('show');
+        setTimeout(() => {
+          snackbar.classList.remove('show');
+        }, 2600);
+      }
+
+      // 12. Copy Handlers
+      btnCopyJson.addEventListener('click', () => {
+        if (!activeModalDevice) return;
+        navigator.clipboard.writeText(JSON.stringify(activeModalDevice, null, 2)).then(() => {
+          showToast(I18N[currentLang].copiedJson);
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      btnModalClose.addEventListener('click', closeModal);
+      detailModalEl.addEventListener('click', (e) => {
+        if (e.target === detailModalEl) closeModal();
+      });
+
+      // 13. Export Filtered Devices (CSV aligned with Full Technical Specs / JSON aligned with Raw Data)
+      const exportModalEl = document.getElementById('export-modal');
+      const exportModalCloseBtn = document.getElementById('export-modal-close-btn');
+      const btnDoExportCsv = document.getElementById('btn-do-export-csv');
+      const btnDoExportJson = document.getElementById('btn-do-export-json');
+
+      function closeExportModal() {
+        if (exportModalEl) exportModalEl.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (exportModalCloseBtn) exportModalCloseBtn.addEventListener('click', closeExportModal);
+      if (exportModalEl) {
+        exportModalEl.addEventListener('click', (e) => {
+          if (e.target === exportModalEl) closeExportModal();
+        });
+      }
+
+      btnExportCsv.addEventListener('click', () => {
+        const filtered = getFilteredDevices();
+        const t = I18N[currentLang];
+        if (filtered.length === 0) {
+          showToast(t.exportEmpty);
+          return;
+        }
+        document.getElementById('ui-export-modal-title').textContent = t.exportModalTitle;
+        document.getElementById('export-count-pill').textContent = `${filtered.length} / ${RAW_DEVICES.length}`;
+        document.getElementById('ui-export-notice').textContent = t.exportNotice(filtered.length, RAW_DEVICES.length);
+        document.getElementById('ui-export-csv-title').textContent = t.exportCsvTitle;
+        document.getElementById('ui-export-csv-desc').textContent = t.exportCsvDesc;
+        document.getElementById('ui-export-json-title').textContent = t.exportJsonTitle;
+        document.getElementById('ui-export-json-desc').textContent = t.exportJsonDesc;
+        exportModalEl.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      function triggerDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      function formatSpecValueForCsv(rawVal) {
+        if (rawVal === undefined || rawVal === null || rawVal === '') return '';
+        let valStr = '';
+        if (Array.isArray(rawVal)) {
+          valStr = rawVal.join(', ');
+        } else if (typeof rawVal === 'object') {
+          valStr = JSON.stringify(rawVal);
+        } else {
+          valStr = String(rawVal);
+        }
+        if (!valStr || valStr === '-' || valStr.toLowerCase() === 'null') return '';
+        return valStr;
+      }
+
+      const CSV_COLUMN_PRIORITY = [
+        // 1. Identity
+        'id', 'brand', 'model', 'version', 'devicetype', 'availability',
+        // 2. OpenWrt Platform & Releases
+        'releases', 'supportedcurrentrel', 'target', 'subtarget', 'packagearchitecture', 'supportedsincerel',
+        // 3. CPU & Memory
+        'cpu', 'cpucores', 'cpumhz', 'rammb', 'flashmb',
+        // 4. Ethernet & Switch
+        'ethernet_summary', 'switch', 'sfp_plus_ports', 'ethernet10gports', 'ethernet5gports',
+        'ethernet2_5gports', 'sfp_ports', 'ethernet1gports', 'ethernet100mports', 'vlan',
+        // 5. Wi-Fi
+        'wifi_standards', 'wifi_bands', 'wifi_chips', 'wlanhardware', 'wlandriver',
+        'wlan24ghz', 'wlan50ghz', 'wlan600ghz', 'wlan60ghz', 'wlancomments', 'detachableantennas',
+        // 6. Peripherals & Hardware
+        'usbports', 'sataports', 'bluetooth', 'modem', 'powersupply', 'buttoncount', 'ledcount',
+        'audioports', 'videoports', 'phoneports', 'outdoor',
+        // 7. Bootloader, Install, Recovery & Serial
+        'bootloader', 'installationmethods', 'recoverymethods', 'serial',
+        'serialconnectionparameters', 'serialconnectionvoltage', 'jtag', 'gpios',
+        'commentinstallation', 'commentrecovery', 'comments', 'commentsnetworkports',
+        'commentsusbsataports', 'commentsavports', 'unsupported_functions',
+        // 8. Firmware & Source
+        'firmware_files', 'dts', 'supported_devices', 'data_source',
+        // 9. URLs & References
+        'devicepage', 'firmwareopenwrtinstallurl', 'firmwareopenwrtupgradeurl',
+        'firmwareopenwrtsnapshotinstallurl', 'firmwareopenwrtsnapshotupgradeurl',
+        'firmwareoemstockurl', 'owrt_forum_topic_url', 'oemdevicehomepageurl',
+        'wikideviurl', 'fccid', 'forumsearch', 'gitsearch', 'picture',
+        'whereavailable', 'supportedsincecommit', 'deviceid'
+      ];
+
+      if (btnDoExportCsv) {
+        btnDoExportCsv.addEventListener('click', () => {
+          const filtered = getFilteredDevices();
+          if (filtered.length === 0) return;
+          const keySet = new Set();
+          filtered.forEach(d => {
+            Object.keys(d).forEach(k => {
+              if (formatSpecValueForCsv(d[k]) !== '') keySet.add(k);
+            });
+          });
+          const keys = Array.from(keySet).sort((a, b) => {
+            const ia = CSV_COLUMN_PRIORITY.indexOf(a);
+            const ib = CSV_COLUMN_PRIORITY.indexOf(b);
+            const pa = ia === -1 ? 9999 : ia;
+            const pb = ib === -1 ? 9999 : ib;
+            return pa !== pb ? pa - pb : a.localeCompare(b);
+          });
+          const headers = keys.map(k => {
+            const labelObj = TOH_FIELD_LABELS[k.toLowerCase()];
+            const labelStr = labelObj ? (currentLang === 'zh' ? labelObj.zh : labelObj.en) : k;
+            return labelStr !== k ? `${labelStr} (${k})` : k;
+          });
+          const rows = filtered.map(d => keys.map(k => formatSpecValueForCsv(d[k])));
+          const csvContent = '\uFEFF' + [headers, ...rows]
+            .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+            .join('\r\n');
+
+          triggerDownload(csvContent, `openwrt_filtered_${filtered.length}_toh_specs.csv`, 'text/csv;charset=utf-8;');
+          closeExportModal();
+          showToast(I18N[currentLang].exportedCsv);
+        });
+      }
+
+      if (btnDoExportJson) {
+        btnDoExportJson.addEventListener('click', () => {
+          const filtered = getFilteredDevices();
+          if (filtered.length === 0) return;
+          const jsonContent = JSON.stringify(filtered, null, 2);
+          triggerDownload(jsonContent, `openwrt_filtered_${filtered.length}_raw.json`, 'application/json;charset=utf-8;');
+          closeExportModal();
+          showToast(I18N[currentLang].exportedJson);
+        });
+      }
+
+      // 14. Search & Filter Event Bindings
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        currentPage = 1;
+        searchClearBtn.classList.toggle('visible', !!searchQuery);
+        render();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        currentPage = 1;
+        searchClearBtn.classList.remove('visible');
+        render();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        currentPage = 1;
+        render();
+      });
+
+      viewCardsBtn.addEventListener('click', () => {
+        currentView = 'cards';
+        viewCardsBtn.classList.add('active');
+        viewTableBtn.classList.remove('active');
+        render();
+      });
+
+      viewTableBtn.addEventListener('click', () => {
+        currentView = 'table';
+        viewTableBtn.classList.add('active');
+        viewCardsBtn.classList.remove('active');
+        render();
+      });
+
+      document.querySelector('.toolbar-panel').addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+
+        const type = chip.dataset.type;
+        const val = chip.dataset.val;
+
+        const group = chip.parentElement;
+        group.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+
+        if (type === 'wifi') selectedWifi = val;
+        if (type === 'platform') selectedPlatform = val;
+        if (type === 'eth') selectedEth = val;
+        if (type === 'release') selectedRelease = val;
+        if (type === 'ram') selectedRam = val;
+        if (type === 'vendor') selectedVendor = val;
+
+        currentPage = 1;
+        render();
+      });
+
+      function resetAllFilters() {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        selectedWifi = 'ALL';
+        selectedPlatform = 'ALL';
+        selectedEth = 'ALL';
+        selectedRelease = 'ALL';
+        selectedRam = 'ALL';
+        selectedVendor = 'ALL';
+        currentSort = 'default';
+        currentPage = 1;
+        sortSelect.value = 'default';
+
+        document.querySelectorAll('.chips-list').forEach(list => {
+          list.querySelectorAll('.filter-chip').forEach((c, idx) => {
+            c.classList.toggle('selected', idx === 0);
+          });
+        });
+
+        render();
+      }
+
+      resetFiltersBtn.addEventListener('click', resetAllFilters);
+      emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      const mobileFiltersBtn = document.getElementById('mobile-filters-toggle');
+      const filterSectionEl = document.getElementById('filter-section');
+      const mobileFiltersLabel = document.getElementById('ui-mobile-filters-label');
+      const mobileFiltersArrow = document.getElementById('mobile-filters-arrow');
+
+      if (mobileFiltersBtn && filterSectionEl) {
+        mobileFiltersBtn.addEventListener('click', () => {
+          const isOpen = filterSectionEl.classList.toggle('mobile-open');
+          if (mobileFiltersArrow) mobileFiltersArrow.textContent = isOpen ? 'expand_less' : 'expand_more';
+        });
+      }
+
+      // 15. Scroll & Keyboard Shortcuts
+      window.addEventListener('scroll', () => {
+        fabTop.classList.toggle('show', window.scrollY > 300);
+      });
+
+      fabTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && document.activeElement !== searchInput)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === 'Escape') {
+          if (detailModalEl.classList.contains('active')) {
+            closeModal();
+          } else if (searchInput.value) {
+            searchClearBtn.click();
+          }
+        }
+      });
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // 16. Offline Icon Fallback (if Google Fonts CDN is unreachable)
+      const OFFLINE_SVG_PATHS = {
+        search: '<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+        close: '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+        wifi: '<path d="M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0M12 20h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        lan: '<rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="15" y="15" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="3" y="15" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M6 9v6M6 12h12v3" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+        memory: '<rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="9" y="9" width="6" height="6" stroke="currentColor" stroke-width="1.5" fill="none"/>',
+        storage: '<rect x="3" y="4" width="18" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="3" y="13" width="18" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+        usb: '<path d="M12 3v14m0-14l-3 3m3-3l3 3M7 11v3l5 3 5-3v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+        cell_tower: '<path d="M12 12v9m-3-9a3 3 0 1 1 6 0m-9-3a6 6 0 1 1 12 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+        router: '<rect x="3" y="13" width="18" height="7" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 13V6m10 7V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        download: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        download_done: '<path d="M5 13l4 4L19 7M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        arrow_forward: '<path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        arrow_upward: '<path d="M12 19V5m-6 6l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        open_in_new: '<path d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+        verified: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M8.5 12.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+        apartment: '<rect x="4" y="3" width="10" height="18" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="14" y="9" width="6" height="12" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+        settings_ethernet: '<path d="M7 7l-4 5 4 5m10-10l4 5-4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        dark_mode: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+        light_mode: '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        translate: '<path d="M4 5h10M9 3v2m0 0c0 4-3 7-5 9m2-4c1.5 2 3.5 3.5 5 4m4 5l3-8 3 8m-5-2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+        grid_view: '<rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+        table_rows: '<rect x="3" y="4" width="18" height="16" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 10h18M3 15h18" stroke="currentColor" stroke-width="1.8"/>',
+        chevron_left: '<path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        chevron_right: '<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        first_page: '<path d="M18 6l-6 6 6 6M6 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        last_page: '<path d="M6 6l6 6-6 6M18 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>'
+      };
+
+      function replaceOfflineIcons() {
+        document.querySelectorAll('.material-symbols-outlined').forEach(el => {
+          if (el.dataset.svgApplied) return;
+          const name = (el.textContent || '').trim();
+          const path = OFFLINE_SVG_PATHS[name];
+          if (path) {
+            el.dataset.svgApplied = '1';
+            el.innerHTML = `<svg viewBox="0 0 24 24" width="1em" height="1em" style="display:inline-block; vertical-align:-0.15em;">${path}</svg>`;
+          }
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (!document.fonts.check('16px "Material Symbols Outlined"')) {
+            replaceOfflineIcons();
+            const obs = new MutationObserver(replaceOfflineIcons);
+            obs.observe(document.body, { childList: true, subtree: true });
+          }
+        });
+      }
+
+      function initReleaseChips() {
+        const relListEl = document.getElementById('release-chips');
+        if (!relListEl) return;
+        ACTIVE_RELEASES.forEach(r => {
+          const btn = document.createElement('button');
+          btn.className = 'filter-chip';
+          btn.dataset.type = 'release';
+          btn.dataset.val = r;
+          const patch = LATEST_PATCHES[r];
+          btn.textContent = r === 'SNAPSHOT' ? 'SNAPSHOT' : (patch ? `OpenWrt ${r} (${patch})` : `OpenWrt ${r}`);
+          relListEl.appendChild(btn);
+        });
+      }
+
+      // 17. Boot Application
+      initKpiCards();
+      initReleaseChips();
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
